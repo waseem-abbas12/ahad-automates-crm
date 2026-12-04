@@ -1,13 +1,12 @@
 ﻿import React from 'react';
 import { ShieldCheck, Award, GraduationCap, CheckCircle2, ArrowRight, Sparkles, Globe2 } from 'lucide-react';
-import type { CountryId } from '../context/RouterContext';
+import { Link } from '../context/RouterContext';
 
 interface HeroProps {
   onOpenCalculator: () => void;
-  onSelectCountry?: (country: CountryId) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onSelectCountry }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenCalculator }) => {
   return (
     <div className="relative overflow-hidden pt-6 pb-14 md:py-20 bg-[#05070B]">
       {/* Background Radial Glow Accents (Faceted Ruby Crimson & Deep Obsidian) */}
@@ -42,25 +41,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onSelectCountry })
 
           {/* High-Impact CTA Row */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-14">
-            <button
-              type="button"
-              onClick={() => onSelectCountry?.('china')}
+            <Link
+              to="/china"
               className="w-full sm:w-auto px-7 sm:px-8 py-4 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-red-900/40 transition-all flex items-center justify-center gap-2.5 hover:shadow-ruby-glow group"
             >
               <span className="px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-black">CN</span>
               <span>Explore China 2027</span>
               <ArrowRight className="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
 
-            <button
-              type="button"
-              onClick={() => onSelectCountry?.('italy')}
+            <Link
+              to="/italy"
               className="w-full sm:w-auto px-7 sm:px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-emerald-950/40 transition-all flex items-center justify-center gap-2.5 group"
             >
               <span className="px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-black">IT</span>
               <span>Explore Italy Scholarships 2027</span>
               <ArrowRight className="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
 
             <button
               type="button"

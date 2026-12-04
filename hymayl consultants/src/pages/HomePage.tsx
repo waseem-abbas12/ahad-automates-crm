@@ -7,27 +7,19 @@ import { DbcCareerMentorship } from '../components/DbcCareerMentorship';
 import { TrustVault } from '../components/TrustVault';
 import { ParentFAQ } from '../components/ParentFAQ';
 import { UNIVERSITIES, RMB_TO_PKR_RATE } from '../data/universities';
-import { type CountryId, Link, useRouter } from '../context/RouterContext';
+import { Link } from '../context/RouterContext';
 import { ShieldCheck, Stethoscope, Award, Laptop, ArrowRight, Sparkles, MapPin } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
-  const { setSelectedCountry } = useRouter();
-
   const scrollToCalculator = () => {
     const calc = document.getElementById('calculator');
     if (calc) calc.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleHeroCountryJump = (country: CountryId) => {
-    setSelectedCountry(country);
-    const el = document.getElementById('destinations');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div>
       {/* Master Hero */}
-      <Hero onOpenCalculator={scrollToCalculator} onSelectCountry={handleHeroCountryJump} />
+      <Hero onOpenCalculator={scrollToCalculator} />
 
       {/* Interactive China vs Italy Country & Program Hub */}
       <DestinationHub />

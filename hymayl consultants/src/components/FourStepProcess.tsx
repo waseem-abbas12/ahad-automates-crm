@@ -61,8 +61,9 @@ export const FourStepProcess: React.FC = () => {
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
-              <div
+              <Link
                 key={idx}
+                to="/admission-process"
                 className="relative bg-[#0B0F17] p-6 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30"
               >
                 <div>
@@ -92,10 +93,10 @@ export const FourStepProcess: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-red-400 transition-colors">
-                  <span>Milestone Verified</span>
+                  <span>View Full Visa Blueprint</span>
                   <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

@@ -143,9 +143,9 @@ export const Header: React.FC = () => {
                 onMouseEnter={() => setOpenDropdown('china')}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenDropdown(openDropdown === 'china' ? null : 'china')}
+                <Link
+                  to="/china"
+                  onClick={() => setOpenDropdown(null)}
                   className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 ${
                     isChinaActive
                       ? 'text-white font-bold bg-red-950/60 border border-red-500/40'
@@ -154,7 +154,7 @@ export const Header: React.FC = () => {
                 >
                   <span>China 2027</span>
                   <ChevronDown className="w-3.5 h-3.5" />
-                </button>
+                </Link>
 
                 {openDropdown === 'china' && (
                   <div className="absolute left-0 top-full pt-2 w-64 z-50">
@@ -184,9 +184,9 @@ export const Header: React.FC = () => {
                 onMouseEnter={() => setOpenDropdown('italy')}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenDropdown(openDropdown === 'italy' ? null : 'italy')}
+                <Link
+                  to="/italy"
+                  onClick={() => setOpenDropdown(null)}
                   className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 ${
                     isItalyActive
                       ? 'text-white font-bold bg-emerald-950/60 border border-emerald-500/40'
@@ -195,7 +195,7 @@ export const Header: React.FC = () => {
                 >
                   <span>Italy 2027</span>
                   <ChevronDown className="w-3.5 h-3.5" />
-                </button>
+                </Link>
 
                 {openDropdown === 'italy' && (
                   <div className="absolute left-0 top-full pt-2 w-64 z-50">
