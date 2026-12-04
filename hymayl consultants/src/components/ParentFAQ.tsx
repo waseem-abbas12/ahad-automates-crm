@@ -32,7 +32,15 @@ export const ParentFAQ: React.FC = () => {
     },
     {
       q: 'What is the difference between the March Spring Intake and September Fall Intake?',
-      a: 'September is the primary national intake with all 43 MOE universities open. March (Spring Intake) is an accelerated session offered by select top institutions (such as Jinzhou Medical University) designed for students who want to save 6 months of academic delay rather than waiting for next autumn.'
+      a: 'September 2027 is the primary national intake with all 43 MOE universities open. March 2027 (Spring Intake) is an accelerated session offered by select top institutions (such as Jinzhou Medical University) and Language Courses designed for students who want to save 6 months of academic delay.'
+    },
+    {
+      q: 'What programs do you offer for China vs Italy in 2027?',
+      a: 'For China, we handle Language Courses (after Matric), BS / MBBS, MS, PhD (CSC & Provincial Scholarships), and legal Work Permit Consultancy (Z Visa). For Italy, we handle Study Visas & Scholarships ONLY (BS, MS, PhD targeting DSU Regional, MAECI & Invest Your Talent grants) — we do NOT offer work permits for Italy.'
+    },
+    {
+      q: 'How do Italy DSU Regional Scholarships work for Pakistani students?',
+      a: 'DSU scholarships in Italy are need-based grants evaluated through your family income (ISEE Parificato). Qualified Pakistani students admitted to Italian public universities can receive a 100% tuition fee waiver plus €6,000–€7,500/year in living stipend and subsidized hostel/meals under a Type-D Study Visa.'
     }
   ];
 

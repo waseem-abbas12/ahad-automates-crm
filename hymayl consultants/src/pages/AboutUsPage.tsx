@@ -21,10 +21,10 @@ export const AboutUsPage: React.FC = () => {
             <span>SECP Corporate Registered Educational Advisory</span>
           </div>
           <h1 className="brand-font text-3xl sm:text-5xl font-extrabold text-white mb-4">
-            PAKISTAN'S PREMIER CHINA EDUCATION GATEWAY
+            PAKISTAN'S PREMIER CHINA & ITALY ADMISSIONS GATEWAY
           </h1>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Humayl Consultants SMC (Pvt) Limited is an established foreign education advisory firm dedicated exclusively to placing Pakistani students in accredited, English-medium Chinese institutions with direct government authorization.
+            Humayl Consultants SMC (Pvt) Limited is an established foreign education and career advisory firm placing Pakistani students in accredited, English-medium Chinese and Italian public institutions, alongside compliant China Z-Visa work permit consultancy.
           </p>
         </div>
 

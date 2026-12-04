@@ -1,5 +1,4 @@
-﻿import React from 'react';
-import { RouterProvider, useRouter } from './context/RouterContext';
+﻿import { RouterProvider, useRouter } from './context/RouterContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 
@@ -14,26 +13,22 @@ import { CareerLicensingPage } from './pages/CareerLicensingPage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { ContactPage } from './pages/ContactPage';
 import { ApplyOnlinePage } from './pages/ApplyOnlinePage';
-import { PathwayDetailPage } from './pages/PathwayDetailPage';
+
+import { ChinaHubPage } from './pages/china/ChinaHubPage';
+import { ChinaLanguagePage } from './pages/china/ChinaLanguagePage';
+import { ChinaBsMbbsPage } from './pages/china/ChinaBsMbbsPage';
+import { ChinaMsPage } from './pages/china/ChinaMsPage';
+import { ChinaPhdPage } from './pages/china/ChinaPhdPage';
+import { ChinaZVisaPage } from './pages/china/ChinaZVisaPage';
+
+import { ItalyHubPage } from './pages/italy/ItalyHubPage';
+import { ItalyBsPage } from './pages/italy/ItalyBsPage';
+import { ItalyMsPage } from './pages/italy/ItalyMsPage';
+import { ItalyPhdPage } from './pages/italy/ItalyPhdPage';
+import { ItalyScholarshipsPage } from './pages/italy/ItalyScholarshipsPage';
 
 function AppContent() {
   const { currentPath } = useRouter();
-
-  // Dynamic route matcher for /pathway/:country/:slug
-  if (currentPath.startsWith('/pathway/')) {
-    const parts = currentPath.replace('/pathway/', '').split('/');
-    const country = parts[0] || 'china';
-    const slug = parts[1] || 'bs-mbbs';
-    return (
-      <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col font-sans">
-        <Header />
-        <main className="flex-grow">
-          <PathwayDetailPage country={country} slug={slug} />
-        </main>
-        <Footer />
-      </div>
-    );
-  }
 
   // Dynamic route matcher for /university/:id
   if (currentPath.startsWith('/university/')) {
@@ -51,6 +46,42 @@ function AppContent() {
 
   const renderPage = () => {
     switch (currentPath) {
+      // Dedicated China 2027 Pages
+      case '/china':
+        return <ChinaHubPage />;
+      case '/china/language-course':
+      case '/pathway/china/language-course':
+        return <ChinaLanguagePage />;
+      case '/china/bs-mbbs':
+      case '/pathway/china/bs-mbbs':
+        return <ChinaBsMbbsPage />;
+      case '/china/ms':
+      case '/pathway/china/ms':
+        return <ChinaMsPage />;
+      case '/china/phd':
+      case '/pathway/china/phd':
+        return <ChinaPhdPage />;
+      case '/china/work-permit-z-visa':
+      case '/pathway/china/work-permit-z-visa':
+        return <ChinaZVisaPage />;
+
+      // Dedicated Italy 2027 Pages (Study Visa Only)
+      case '/italy':
+        return <ItalyHubPage />;
+      case '/italy/bs':
+      case '/pathway/italy/bs':
+        return <ItalyBsPage />;
+      case '/italy/ms':
+      case '/pathway/italy/ms':
+        return <ItalyMsPage />;
+      case '/italy/phd':
+      case '/pathway/italy/phd':
+        return <ItalyPhdPage />;
+      case '/italy/scholarships':
+      case '/pathway/italy/scholarships':
+        return <ItalyScholarshipsPage />;
+
+      // Core Platform Pages
       case '/mbbs-in-china':
         return <MbbsChinaPage />;
       case '/programs':

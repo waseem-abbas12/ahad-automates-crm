@@ -1,8 +1,9 @@
 ﻿export interface University {
   id: string;
+  country?: 'china' | 'italy';
   name: string;
   chineseName: string;
-  category: 'MBBS' | 'BDS' | 'TECH_ENGINEERING' | 'SCHOLARSHIP_POSTGRAD';
+  category: 'MBBS' | 'BDS' | 'TECH_ENGINEERING' | 'SCHOLARSHIP_POSTGRAD' | 'ITALY_BS' | 'ITALY_MS' | 'ITALY_PHD';
   city: string;
   province: string;
   moeListed: boolean;
@@ -10,6 +11,7 @@
   ranking: string;
   tuitionFeeRMB: number;
   hostelFeeRMB: number;
+  tuitionFeeEUR?: number;
   intakeSeason: 'March 2027' | 'September 2027' | 'Both Intakes Open';
   seatsRemaining: number;
   hospitalBeds?: number;
@@ -21,6 +23,7 @@
 }
 
 export const RMB_TO_PKR_RATE = 39.5;
+export const EUR_TO_PKR_RATE = 302;
 
 export const UNIVERSITIES: University[] = [
   {
@@ -230,3 +233,170 @@ export const UNIVERSITIES: University[] = [
     badge: '100% Fully Funded + Stipend'
   }
 ];
+
+export const ITALY_UNIVERSITIES: University[] = [
+  {
+    id: 'sapienza-university-rome',
+    country: 'italy',
+    name: 'Sapienza University of Rome',
+    chineseName: 'Università di Roma La Sapienza',
+    category: 'ITALY_BS',
+    city: 'Rome',
+    province: 'Lazio',
+    moeListed: true,
+    pmdcApproved: false,
+    ranking: 'World #132 QS Ranking | #1 in Italy (Classics & Eng)',
+    tuitionFeeRMB: 0,
+    hostelFeeRMB: 0,
+    tuitionFeeEUR: 1000,
+    intakeSeason: 'September 2027',
+    seatsRemaining: 20,
+    language: '100% English Medium',
+    scholarshipCoverage: 'LazioDiSCo DSU Scholarship: 100% Tuition Waiver + €7,000+/yr + Hostel',
+    features: [
+      'English-taught BS (Applied CS & AI, Bioinformatics, Global Humanities) & MS programs',
+      'Eligible for LazioDiSCo DSU Regional Grant & MAECI Awards',
+      'Public Italian university with low baseline ISEE fee bracket',
+      'Type-D Study Visa Only — Full Universitaly & DOV/CIMEA support'
+    ],
+    image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80',
+    badge: 'DSU Lazio Target • 2027'
+  },
+  {
+    id: 'politecnico-di-milano',
+    country: 'italy',
+    name: 'Politecnico di Milano (PoliMi)',
+    chineseName: 'Politecnico di Milano',
+    category: 'ITALY_MS',
+    city: 'Milan',
+    province: 'Lombardy',
+    moeListed: true,
+    pmdcApproved: false,
+    ranking: 'World #111 QS | #1 Engineering & Design in Italy',
+    tuitionFeeRMB: 0,
+    hostelFeeRMB: 0,
+    tuitionFeeEUR: 3898,
+    intakeSeason: 'September 2027',
+    seatsRemaining: 12,
+    language: '100% English Medium',
+    scholarshipCoverage: 'DSU Lombardia + PoliMi Gold/Platinum + Invest Your Talent (€1,000/mo)',
+    features: [
+      'World-ranked English MS in CS Engineering, AI, Architecture, Mechanical & Civil',
+      'Participates in Invest Your Talent in Italy (IYT) & MAECI Scholarships',
+      'DSU Lombardia covers tuition waiver + €7,200/yr + canteen/dorm',
+      'Type-D Study Visa Only — Early 2027 call strategy'
+    ],
+    image: 'https://images.unsplash.com/photo-1513581166391-887a96ddeafd?auto=format&fit=crop&w=800&q=80',
+    badge: 'Top Engineering & IYT'
+  },
+  {
+    id: 'university-of-bologna',
+    country: 'italy',
+    name: 'University of Bologna (UNIBO)',
+    chineseName: 'Alma Mater Studiorum — Università di Bologna',
+    category: 'ITALY_MS',
+    city: 'Bologna',
+    province: 'Emilia-Romagna',
+    moeListed: true,
+    pmdcApproved: false,
+    ranking: 'World #133 QS | Oldest University in the World (Est. 1088)',
+    tuitionFeeRMB: 0,
+    hostelFeeRMB: 0,
+    tuitionFeeEUR: 1500,
+    intakeSeason: 'September 2027',
+    seatsRemaining: 16,
+    language: '100% English Medium',
+    scholarshipCoverage: 'ER.GO DSU Regional Grant + Unibo Action 1&2 Merit Waivers (€11,000/yr)',
+    features: [
+      '20+ English-taught BS & MS tracks in AI, Finance, Economics & Engineering',
+      'ER.GO Emilia-Romagna scholarship covers fees, meals & living stipend',
+      'Unibo Excellence Grants for high SAT / GRE / CGPA applicants',
+      'Type-D Study Visa Only — Complete ISEE Parificato filing'
+    ],
+    image: 'https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=800&q=80',
+    badge: 'ER.GO DSU + Unibo Grant'
+  },
+  {
+    id: 'university-of-padua',
+    country: 'italy',
+    name: 'University of Padua (UNIPD)',
+    chineseName: 'Università degli Studi di Padova',
+    category: 'ITALY_BS',
+    city: 'Padua',
+    province: 'Veneto',
+    moeListed: true,
+    pmdcApproved: false,
+    ranking: 'Top 250 QS | #1 Research Quality in Italy (ANVUR)',
+    tuitionFeeRMB: 0,
+    hostelFeeRMB: 0,
+    tuitionFeeEUR: 2600,
+    intakeSeason: 'September 2027',
+    seatsRemaining: 15,
+    language: '100% English Medium',
+    scholarshipCoverage: 'Padua International Excellence (€8,000/yr + Tuition Waiver) + Veneto DSU',
+    features: [
+      'English BS in Information Engineering, Psychological Science, Animal Care',
+      'English MS in Cybersecurity, Data Science, Environmental Engineering',
+      'Automatic consideration for Padua International Excellence Scholarship',
+      'Type-D Study Visa Only — Affordable student city near Venice'
+    ],
+    image: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80',
+    badge: '€8,000/yr Excellence Grant'
+  },
+  {
+    id: 'politecnico-di-torino',
+    country: 'italy',
+    name: 'Politecnico di Torino (PoliTo)',
+    chineseName: 'Politecnico di Torino',
+    category: 'ITALY_BS',
+    city: 'Turin',
+    province: 'Piedmont',
+    moeListed: true,
+    pmdcApproved: false,
+    ranking: 'World Top 50 Engineering | Premier Tech University',
+    tuitionFeeRMB: 0,
+    hostelFeeRMB: 0,
+    tuitionFeeEUR: 2600,
+    intakeSeason: 'September 2027',
+    seatsRemaining: 22,
+    language: '100% English Medium',
+    scholarshipCoverage: 'EDISU Piemonte DSU Scholarship: Tuition Waiver + €6,500+/yr',
+    features: [
+      'Renowned English Bachelor’s & Master’s in Computer, Automotive & Electronic Engineering',
+      'High Pakistani student community & EDISU Piemonte regional scholarship',
+      'TIL-I online entry test prep guidance for 2027 Bachelor’s applicants',
+      'Type-D Study Visa Only — Direct Universitaly pre-enrollment'
+    ],
+    image: 'https://images.unsplash.com/photo-1534445867742-43195f401b6c?auto=format&fit=crop&w=800&q=80',
+    badge: 'EDISU Piemonte Target'
+  },
+  {
+    id: 'university-of-pisa',
+    country: 'italy',
+    name: 'University of Pisa — PhD & MS Research Hub',
+    chineseName: 'Università di Pisa',
+    category: 'ITALY_PHD',
+    city: 'Pisa',
+    province: 'Tuscany',
+    moeListed: true,
+    pmdcApproved: false,
+    ranking: 'World #1 in Italy for Computer Science | Galileo Alma Mater',
+    tuitionFeeRMB: 0,
+    hostelFeeRMB: 0,
+    tuitionFeeEUR: 2400,
+    intakeSeason: 'September 2027',
+    seatsRemaining: 10,
+    language: '100% English Medium',
+    scholarshipCoverage: 'DSU Toscana (Free Dorm + Meals + €6,500/yr) | PhD €16,243+/yr',
+    features: [
+      'English MS in AI & Data Engineering, Computer Science, Aerospace & Cybersecurity',
+      'Funded 3-Year PhD calls with €16,243+/yr ministerial fellowship',
+      'DSU Toscana offers direct accommodation + canteen + cash stipend',
+      'Type-D Study Visa Only — Complete CIMEA & research proposal prep'
+    ],
+    image: 'https://images.unsplash.com/photo-1543429776-2782fc8e1acd?auto=format&fit=crop&w=800&q=80',
+    badge: 'DSU Toscana & Funded PhD'
+  }
+];
+
+export const ALL_UNIVERSITIES: University[] = [...UNIVERSITIES, ...ITALY_UNIVERSITIES];

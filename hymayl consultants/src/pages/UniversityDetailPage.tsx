@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { UNIVERSITIES, RMB_TO_PKR_RATE } from '../data/universities';
+import { ALL_UNIVERSITIES, EUR_TO_PKR_RATE, RMB_TO_PKR_RATE } from '../data/universities';
 import { MapPin, CheckCircle2, ArrowLeft, ArrowRight, MessageSquare, Building2, FileText, Check } from 'lucide-react';
 import { Link, useRouter } from '../context/RouterContext';
 
@@ -7,8 +7,11 @@ export const UniversityDetailPage: React.FC<{ universityId: string }> = ({ unive
   const { navigate } = useRouter();
   const [currency, setCurrency] = useState<'PKR' | 'RMB'>('PKR');
 
-  const univ = UNIVERSITIES.find(u => u.id === universityId) || UNIVERSITIES[0];
-  const tuitionPKR = Math.round(univ.tuitionFeeRMB * RMB_TO_PKR_RATE);
+  const univ = ALL_UNIVERSITIES.find(u => u.id === universityId) || ALL_UNIVERSITIES[0];
+  const isItaly = univ.country === 'italy';
+  const tuitionPKR = isItaly
+    ? Math.round((univ.tuitionFeeEUR || 0) * EUR_TO_PKR_RATE)
+    : Math.round(univ.tuitionFeeRMB * RMB_TO_PKR_RATE);
   const hostelPKR = Math.round(univ.hostelFeeRMB * RMB_TO_PKR_RATE);
 
   // Realistic Breakdown Estimation
@@ -51,7 +54,7 @@ export const UniversityDetailPage: React.FC<{ universityId: string }> = ({ unive
                     </span>
                   )}
                   <span className="text-xs text-slate-200 flex items-center gap-1 font-semibold">
-                    <MapPin className="w-3.5 h-3.5 text-red-400" /> {univ.city}, {univ.province}, China
+                    <MapPin className="w-3.5 h-3.5 text-red-400" /> {univ.city}, {univ.province}, {isItaly ? 'Italy' : 'China'}
                   </span>
                 </div>
 
@@ -162,40 +165,52 @@ export const UniversityDetailPage: React.FC<{ universityId: string }> = ({ unive
                   <tbody className="divide-y divide-white/5">
                     <tr>
                       <td className="py-3 px-2 font-semibold text-white">Annual Tuition Fee</td>
-                      <td className="py-3 px-2 text-red-400 font-bold">¥{univ.tuitionFeeRMB.toLocaleString()}</td>
+                      <td className="py-3 px-2 text-red-400 font-bold">
+                        {isItaly ? `€${(univ.tuitionFeeEUR || 0).toLocaleString()} (Waivable)` : `¥${univ.tuitionFeeRMB.toLocaleString()}`}
+                      </td>
                       <td className="py-3 px-2 text-white font-bold">₨ {(tuitionPKR / 100000).toFixed(2)} Lakhs</td>
-                      <td className="py-3 px-2 text-slate-400">Per Year</td>
+                      <td className="py-3 px-2 text-slate-400">{isItaly ? 'DSU 100% Waivable' : 'Per Year'}</td>
                     </tr>
-                    <tr>
-                      <td className="py-3 px-2 font-semibold text-white">Hostel Accommodation (2-Person Room)</td>
-                      <td className="py-3 px-2 text-slate-300 font-semibold">¥{univ.hostelFeeRMB.toLocaleString()}</td>
-                      <td className="py-3 px-2 text-white font-semibold">₨ {(hostelPKR / 100000).toFixed(2)} Lakhs</td>
-                      <td className="py-3 px-2 text-slate-400">Per Year</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-2 font-semibold text-white">Registration & University Admin</td>
-                      <td className="py-3 px-2 text-slate-300 font-semibold">¥800</td>
-                      <td className="py-3 px-2 text-white font-semibold">₨ 31,600</td>
-                      <td className="py-3 px-2 text-slate-400">1st Year Only</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-2 font-semibold text-white">Resident Permit & Visa Extension</td>
-                      <td className="py-3 px-2 text-slate-300 font-semibold">¥800</td>
-                      <td className="py-3 px-2 text-white font-semibold">₨ 31,600</td>
-                      <td className="py-3 px-2 text-slate-400">Per Year</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-2 font-semibold text-white">International Student Medical Insurance</td>
-                      <td className="py-3 px-2 text-slate-300 font-semibold">¥800</td>
-                      <td className="py-3 px-2 text-white font-semibold">₨ 31,600</td>
-                      <td className="py-3 px-2 text-slate-400">Per Year</td>
-                    </tr>
-                    <tr className="bg-red-950/20 font-bold text-white">
-                      <td className="py-3 px-2 text-red-300">Total Estimated 1st Year Package</td>
-                      <td className="py-3 px-2 text-red-400 font-black">¥{firstYearTotalRMB.toLocaleString()}</td>
-                      <td className="py-3 px-2 text-emerald-400 font-black">₨ {(firstYearTotalPKR / 100000).toFixed(2)} Lakhs</td>
-                      <td className="py-3 px-2 text-red-300">Complete 1st Year</td>
-                    </tr>
+                    {!isItaly ? (
+                      <>
+                        <tr>
+                          <td className="py-3 px-2 font-semibold text-white">Hostel Accommodation (2-Person Room)</td>
+                          <td className="py-3 px-2 text-slate-300 font-semibold">¥{univ.hostelFeeRMB.toLocaleString()}</td>
+                          <td className="py-3 px-2 text-white font-semibold">₨ {(hostelPKR / 100000).toFixed(2)} Lakhs</td>
+                          <td className="py-3 px-2 text-slate-400">Per Year</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-2 font-semibold text-white">Registration & University Admin</td>
+                          <td className="py-3 px-2 text-slate-300 font-semibold">¥800</td>
+                          <td className="py-3 px-2 text-white font-semibold">₨ 31,600</td>
+                          <td className="py-3 px-2 text-slate-400">1st Year Only</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-2 font-semibold text-white">Resident Permit & Visa Extension</td>
+                          <td className="py-3 px-2 text-slate-300 font-semibold">¥800</td>
+                          <td className="py-3 px-2 text-white font-semibold">₨ 31,600</td>
+                          <td className="py-3 px-2 text-slate-400">Per Year</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-2 font-semibold text-white">International Student Medical Insurance</td>
+                          <td className="py-3 px-2 text-slate-300 font-semibold">¥800</td>
+                          <td className="py-3 px-2 text-white font-semibold">₨ 31,600</td>
+                          <td className="py-3 px-2 text-slate-400">Per Year</td>
+                        </tr>
+                        <tr className="bg-red-950/20 font-bold text-white">
+                          <td className="py-3 px-2 text-red-300">Total Estimated 1st Year Package</td>
+                          <td className="py-3 px-2 text-red-400 font-black">¥{firstYearTotalRMB.toLocaleString()}</td>
+                          <td className="py-3 px-2 text-emerald-400 font-black">₨ {(firstYearTotalPKR / 100000).toFixed(2)} Lakhs</td>
+                          <td className="py-3 px-2 text-red-300">Complete 1st Year</td>
+                        </tr>
+                      </>
+                    ) : (
+                      <tr className="bg-emerald-950/20 font-bold text-white">
+                        <td className="py-3 px-2 text-emerald-300">DSU / Merit Scholarship Coverage</td>
+                        <td className="py-3 px-2 text-emerald-400 font-black" colSpan={2}>{univ.scholarshipCoverage}</td>
+                        <td className="py-3 px-2 text-emerald-300">Study Visa Only</td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>

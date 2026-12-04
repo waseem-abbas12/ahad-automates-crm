@@ -177,10 +177,14 @@ export const ContactPage: React.FC = () => {
                       onChange={e => setFormData({ ...formData, program: e.target.value })}
                       className="w-full bg-[#111622] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-red-500"
                     >
-                      <option value="MBBS (English Medium)">MBBS in China (English)</option>
-                      <option value="BDS Dentistry">BDS Dentistry</option>
-                      <option value="AI & Computer Science">AI & Computer Science</option>
-                      <option value="CSC Fully-Funded Scholarship">CSC MS / PhD Scholarship</option>
+                      <option value="China: Language Course (After Matric)">China: Language Course (After Matric)</option>
+                      <option value="China: MBBS (English Medium)">China: MBBS in China (English)</option>
+                      <option value="China: BS / AI / Engineering">China: BS / AI & Computer Science</option>
+                      <option value="China: MS / PhD (CSC Scholarship)">China: MS / PhD (CSC Scholarship)</option>
+                      <option value="China: Work Permit Consultancy (Z Visa)">China: Work Permit Consultancy (Z Visa)</option>
+                      <option value="Italy: BS / Bachelor's (Study Visa & DSU)">Italy: BS / Bachelor's (Study Visa & DSU)</option>
+                      <option value="Italy: MS / Master's (Study Visa & Scholarships)">Italy: MS / Master's (DSU / MAECI / IYT)</option>
+                      <option value="Italy: PhD (Funded Study Visa)">Italy: PhD (Funded Study Visa Only)</option>
                     </select>
                   </div>
                   <div>
