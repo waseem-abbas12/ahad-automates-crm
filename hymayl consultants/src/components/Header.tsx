@@ -38,8 +38,8 @@ export const Header: React.FC = () => {
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 truncate">
               <span className="inline-block w-2 h-2 rounded-full bg-white shadow-sm shadow-white animate-pulse flex-shrink-0" />
-              <span className="font-extrabold tracking-wider uppercase text-[10px] sm:text-xs flex-shrink-0">Spring/Fall 2025:</span>
-              <span className="truncate text-red-100 font-medium">Official 43 MOE English Medical Universities Now Enrolling</span>
+              <span className="font-extrabold tracking-wider uppercase text-[10px] sm:text-xs flex-shrink-0">2027 Admissions:</span>
+              <span className="truncate text-red-100 font-medium">China (Study & Z-Visa) & Italy (Study Visa & Scholarships) Now Open</span>
             </div>
             <div className="flex items-center gap-3 text-[10px] sm:text-xs flex-shrink-0">
               <span className="flex items-center gap-1 text-white font-bold bg-black/20 px-2 py-0.5 rounded-full border border-white/20">
@@ -76,7 +76,7 @@ export const Header: React.FC = () => {
                 <div className="flex items-center gap-1 text-[9px] sm:text-[10px] text-slate-400 font-medium truncate">
                   <span className="uppercase text-slate-300 font-semibold tracking-wider">SMC (PVT) LIMITED</span>
                   <span className="text-slate-600 hidden xs:inline">•</span>
-                  <span className="text-red-400/90 hidden sm:inline font-medium">Premier China Overseas Educational Advisory</span>
+                  <span className="text-red-400/90 hidden sm:inline font-medium">China & Italy 2027 Overseas Educational Advisory</span>
                 </div>
               </div>
             </Link>
@@ -107,7 +107,7 @@ export const Header: React.FC = () => {
             {/* Desktop Action Hub */}
             <div className="hidden sm:flex items-center gap-2.5">
               <a 
-                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%20China%20Admissions%202025" 
+                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%202027%20Admissions" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 hover:bg-emerald-900/40 text-emerald-300 text-xs font-bold transition-all shadow-sm"
@@ -128,7 +128,7 @@ export const Header: React.FC = () => {
             {/* Mobile Action + Hamburger */}
             <div className="flex xl:hidden items-center gap-2">
               <a 
-                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20inquire%20about%20China%20Study%202025" 
+                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20inquire%20about%202027%20Admissions" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -181,7 +181,7 @@ export const Header: React.FC = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-3.5 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 text-white font-bold rounded-xl text-xs text-center shadow-lg shadow-red-900/40 block"
                 >
-                  Apply Online for 2025 Admissions
+                  Apply Online for 2027 Admissions
                 </Link>
                 <a 
                   href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%20China%20Admissions" 
@@ -208,7 +208,7 @@ export const Header: React.FC = () => {
           <span>Call Desk</span>
         </a>
         <a
-          href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20admission%20details%20for%20China%202025"
+          href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20admission%20details%20for%202027"
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 py-2.5 px-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-center text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-950/40"

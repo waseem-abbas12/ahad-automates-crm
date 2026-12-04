@@ -1,26 +1,48 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, ShieldCheck, ArrowRight, UploadCloud, FileText, Check, Printer, RefreshCw, MessageSquare, Sparkles, Building2 } from 'lucide-react';
-import { Link } from '../context/RouterContext';
+import { type CountryId, Link, useRouter } from '../context/RouterContext';
 import { UNIVERSITIES } from '../data/universities';
+import { getPathwaysByCountry } from '../data/pathways';
 
 export const ApplyOnlinePage: React.FC = () => {
+  const { applyPrefill } = useRouter();
+  const initialCountry: CountryId = applyPrefill?.country || 'china';
   const [currentStep, setCurrentStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [refId, setRefId] = useState('');
+  const [country, setCountry] = useState<CountryId>(initialCountry);
   const [formData, setFormData] = useState({
     name: '',
     guardian: '',
     whatsapp: '',
     email: '',
     city: '',
-    program: 'MBBS (100% English Medium)',
+    program: applyPrefill?.programTitle || 'BS & MBBS Programs in China (2027)',
     fscMarks: '820 / 1100 (74.5%)',
     matricMarks: '950 / 1100 (86%)',
     mdcat: 'Passed 55%+',
     preferredUniv: 'Shihezi University School of Medicine',
-    intake: 'March 2025 (Spring Accelerated)',
+    intake:
+      initialCountry === 'italy'
+        ? 'September 2027 (Italy Study Visa & Scholarships)'
+        : 'March 2027 (Spring Accelerated)',
     notes: ''
   });
+
+  const countryPrograms = getPathwaysByCountry(country);
+
+  const handleCountryChange = (nextCountry: CountryId) => {
+    setCountry(nextCountry);
+    const list = getPathwaysByCountry(nextCountry);
+    setFormData(prev => ({
+      ...prev,
+      program: list[0]?.title || prev.program,
+      intake:
+        nextCountry === 'italy'
+          ? 'September 2027 (Italy Study Visa & Scholarships)'
+          : 'March 2027 (Spring Accelerated)',
+    }));
+  };
 
   const handleNext = () => {
     if (currentStep === 1) {
@@ -39,7 +61,7 @@ export const ApplyOnlinePage: React.FC = () => {
     setSubmitted(true);
 
     const msg = encodeURIComponent(
-      `Assalam-o-Alaikum Humayl Admissions Committee,\n\nI submitted an Official Online Application on your website:\n• Application Ref: ${generatedRef}\n• Applicant: ${formData.name}\n• Guardian: ${formData.guardian}\n• WhatsApp: ${formData.whatsapp}\n• City: ${formData.city}\n• Program: ${formData.program}\n• Preferred University: ${formData.preferredUniv}\n• Intake: ${formData.intake}\n• FSc Marks: ${formData.fscMarks}\n• MDCAT Status: ${formData.mdcat}\n\nPlease issue my Provisional Admission Assessment & Fee Voucher.`
+      `Assalam-o-Alaikum Humayl Admissions Committee,\n\nI submitted an Official Online Application on your website (2027):\n• Application Ref: ${generatedRef}\n• Destination: ${country.toUpperCase()}\n• Applicant: ${formData.name}\n• Guardian: ${formData.guardian}\n• WhatsApp: ${formData.whatsapp}\n• City: ${formData.city}\n• Program: ${formData.program}\n• Target University / Track: ${country === 'china' ? formData.preferredUniv : 'Italian Public University (Study Visa Only)'}\n• Intake: ${formData.intake}\n• FSc / Academic Marks: ${formData.fscMarks}\n• MDCAT / Test Status: ${formData.mdcat}\n\nPlease issue my Provisional 2027 Assessment & Fee/Scholarship Roadmap.`
     );
     window.open(`https://wa.me/923000000000?text=${msg}`, '_blank');
   };
@@ -52,7 +74,7 @@ export const ApplyOnlinePage: React.FC = () => {
         <div className="flex items-center gap-2 text-xs text-slate-400 mb-6">
           <Link to="/" className="hover:text-red-400">Home</Link>
           <span>/</span>
-          <span className="text-white font-semibold">Online Application Portal 2025</span>
+          <span className="text-white font-semibold">Online Application Portal 2027</span>
         </div>
 
         {/* Header */}
@@ -216,9 +238,9 @@ export const ApplyOnlinePage: React.FC = () => {
                         className="w-full bg-[#111622] border border-white/10 rounded-xl px-4 py-3 sm:py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
                       >
                         <option value="Passed 55%+">Passed 55%+ (Eligible for Direct PM&DC NOC)</option>
-                        <option value="Awaiting MDCAT 2025">Awaiting MDCAT 2025 / Result Pending</option>
+                        <option value="Awaiting MDCAT 2027">Awaiting MDCAT 2027 / Result Pending</option>
                         <option value="Overseas Student">Overseas Pakistani (Exempt)</option>
-                        <option value="Non-Medical Student">Non-Medical (Engineering / Computer Science)</option>
+                        <option value="Non-Medical / Postgraduate / Visa">Non-Medical (BS / MS / PhD / Z-Visa / Italy Study)</option>
                       </select>
                     </div>
                   </div>
@@ -255,29 +277,84 @@ export const ApplyOnlinePage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">Target University</label>
+                      <label className="block text-xs font-semibold text-slate-300 mb-1">Destination Country</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleCountryChange('china')}
+                          className={`py-2.5 rounded-xl border text-xs font-bold transition-all ${
+                            country === 'china'
+                              ? 'border-red-500 bg-red-600 text-white shadow-md shadow-red-900/40'
+                              : 'border-white/10 bg-[#111622] text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          China (Study & Z-Visa)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCountryChange('italy')}
+                          className={`py-2.5 rounded-xl border text-xs font-bold transition-all ${
+                            country === 'italy'
+                              ? 'border-emerald-500 bg-emerald-600 text-white shadow-md shadow-emerald-950/40'
+                              : 'border-white/10 bg-[#111622] text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          Italy (Study Visa Only)
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-1">Program / Visa Track</label>
                       <select
-                        value={formData.preferredUniv}
-                        onChange={e => setFormData({ ...formData, preferredUniv: e.target.value })}
+                        value={formData.program}
+                        onChange={e => setFormData({ ...formData, program: e.target.value })}
                         className="w-full bg-[#111622] border border-white/10 rounded-xl px-4 py-3 sm:py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
                       >
-                        {UNIVERSITIES.map(u => (
-                          <option key={u.id} value={u.name}>
-                            {u.name} ({u.city})
+                        {countryPrograms.map(p => (
+                          <option key={p.slug} value={p.title}>
+                            {p.shortTitle}
                           </option>
                         ))}
                       </select>
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">Preferred Intake Session</label>
+                    {country === 'china' && (
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Target University</label>
+                        <select
+                          value={formData.preferredUniv}
+                          onChange={e => setFormData({ ...formData, preferredUniv: e.target.value })}
+                          className="w-full bg-[#111622] border border-white/10 rounded-xl px-4 py-3 sm:py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
+                        >
+                          {UNIVERSITIES.map(u => (
+                            <option key={u.id} value={u.name}>
+                              {u.name} ({u.city})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    <div className={country === 'italy' ? 'sm:col-span-2' : ''}>
+                      <label className="block text-xs font-semibold text-slate-300 mb-1">Preferred 2027 Intake Session</label>
                       <select
                         value={formData.intake}
                         onChange={e => setFormData({ ...formData, intake: e.target.value })}
                         className="w-full bg-[#111622] border border-white/10 rounded-xl px-4 py-3 sm:py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
                       >
-                        <option value="March 2025 (Spring Accelerated)">March 2025 (Spring Accelerated Intake)</option>
-                        <option value="September 2025 (Primary National Intake)">September 2025 (Primary National Intake)</option>
+                        {country === 'china' ? (
+                          <>
+                            <option value="March 2027 (Spring Accelerated)">March 2027 (Spring Accelerated Intake)</option>
+                            <option value="September 2027 (Primary National Intake)">September 2027 (Primary National Intake)</option>
+                            <option value="2027 Rolling (Z-Visa Work Permit Consultancy)">2027 Rolling (Z-Visa Work Permit Consultancy)</option>
+                          </>
+                        ) : (
+                          <>
+                            <option value="September 2027 (Italy Study Visa & Scholarships)">September 2027 (Italy Study Visa & DSU / MAECI Scholarships)</option>
+                            <option value="2027 PhD Doctoral Calls (Study Visa Only)">2027 PhD Doctoral Calls (Study Visa Only)</option>
+                          </>
+                        )}
                       </select>
                     </div>
 
@@ -348,8 +425,14 @@ export const ApplyOnlinePage: React.FC = () => {
                   <span className="font-bold text-white">{formData.guardian}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-white/5">
+                  <span className="text-slate-400">Destination & Program:</span>
+                  <span className="font-bold text-white">{country.toUpperCase()} — {formData.program}</span>
+                </div>
+                <div className="flex justify-between py-1 border-b border-white/5">
                   <span className="text-slate-400">Target University:</span>
-                  <span className="font-bold text-red-400">{formData.preferredUniv}</span>
+                  <span className="font-bold text-red-400">
+                    {country === 'china' ? formData.preferredUniv : 'Italian Public University (Study Visa Only)'}
+                  </span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-white/5">
                   <span className="text-slate-400">Academic Intake:</span>

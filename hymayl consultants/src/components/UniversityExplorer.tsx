@@ -23,7 +23,7 @@ export const UniversityExplorer: React.FC = () => {
 
   const handleInquiry = (univName: string) => {
     const message = encodeURIComponent(
-      `Assalam-o-Alaikum Humayl Consultants Team,\n\nI want details regarding admission at *${univName}* for the 2025 intake.\nPlease share the complete fee breakdown, PM&DC NOC eligibility, and document submission requirements.`
+      `Assalam-o-Alaikum Humayl Consultants Team,\n\nI want details regarding admission at *${univName}* for the 2027 intake.\nPlease share the complete fee breakdown, PM&DC NOC eligibility, and document submission requirements.`
     );
     window.open(`https://wa.me/923000000000?text=${message}`, '_blank');
   };
@@ -37,7 +37,7 @@ export const UniversityExplorer: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-950/50 border border-red-500/30 text-red-300 text-xs font-bold mb-3 shadow-ruby-subtle">
               <ShieldCheck className="w-3.5 h-3.5 text-red-400" />
-              <span>Official MOE China & PM&DC Gazetted List (2025 Intake)</span>
+              <span>Official MOE China & PM&DC Gazetted List (2027 Intake)</span>
             </div>
             <h2 className="brand-font text-2xl sm:text-4xl font-extrabold text-white">
               VERIFIED CHINESE UNIVERSITIES & FEES

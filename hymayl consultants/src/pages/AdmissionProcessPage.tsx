@@ -106,7 +106,7 @@ export const AdmissionProcessPage: React.FC = () => {
         {/* CTA */}
         <div className="text-center p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#0B0F17] via-[#141B28] to-[#0B0F17] border border-white/10 shadow-2xl">
           <h2 className="brand-font text-2xl sm:text-3xl font-extrabold text-white mb-3">
-            READY TO START YOUR APPLICATION FOR MARCH OR FALL 2025?
+            READY TO START YOUR APPLICATION FOR MARCH OR FALL 2027?
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto mb-8">
             Admissions in MOE-listed universities are allocated strictly on a first-come, first-served basis. Secure your seat today.

@@ -14,9 +14,26 @@ import { CareerLicensingPage } from './pages/CareerLicensingPage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { ContactPage } from './pages/ContactPage';
 import { ApplyOnlinePage } from './pages/ApplyOnlinePage';
+import { PathwayDetailPage } from './pages/PathwayDetailPage';
 
 function AppContent() {
   const { currentPath } = useRouter();
+
+  // Dynamic route matcher for /pathway/:country/:slug
+  if (currentPath.startsWith('/pathway/')) {
+    const parts = currentPath.replace('/pathway/', '').split('/');
+    const country = parts[0] || 'china';
+    const slug = parts[1] || 'bs-mbbs';
+    return (
+      <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col font-sans">
+        <Header />
+        <main className="flex-grow">
+          <PathwayDetailPage country={country} slug={slug} />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   // Dynamic route matcher for /university/:id
   if (currentPath.startsWith('/university/')) {

@@ -85,22 +85,22 @@ export const AboutUsPage: React.FC = () => {
               {
                 univ: 'Shihezi University School of Medicine',
                 status: 'Direct Authorized Admissions Partner',
-                intake: 'Spring & Fall 2025'
+                intake: 'Spring & Fall 2027'
               },
               {
                 univ: 'Ningxia Medical University (NXMU)',
                 status: 'Exclusive Pakistan Liaison Representative',
-                intake: 'March / Sept 2025'
+                intake: 'March / Sept 2027'
               },
               {
                 univ: 'Zhengzhou University (ZZU)',
                 status: 'Authorized International Desk',
-                intake: 'September 2025'
+                intake: 'September 2027'
               },
               {
                 univ: 'Jinzhou Medical University (JZMU)',
                 status: 'Official Regional Coordinator',
-                intake: 'March 2025 Open'
+                intake: 'March 2027 Open'
               }
             ].map((auth, idx) => (
               <div key={idx} className="p-4 rounded-2xl bg-[#111622] border border-white/5 space-y-2">

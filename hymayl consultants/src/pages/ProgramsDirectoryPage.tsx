@@ -29,14 +29,14 @@ export const ProgramsDirectoryPage: React.FC = () => {
         <div className="flex items-center gap-2 text-xs text-slate-400 mb-6">
           <Link to="/" className="hover:text-red-400">Home</Link>
           <span>/</span>
-          <span className="text-white font-semibold">All Programs & Chinese Universities (2025)</span>
+          <span className="text-white font-semibold">All Programs & Chinese Universities (2027)</span>
         </div>
 
         {/* Header */}
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/50 border border-red-500/30 text-red-300 text-xs font-bold mb-3 shadow-ruby-subtle">
             <Building2 className="w-3.5 h-3.5 text-red-400" />
-            <span>Complete 2025 Gazette Directory</span>
+            <span>Complete 2027 Gazette Directory</span>
           </div>
           <h1 className="brand-font text-3xl sm:text-5xl font-extrabold text-white mb-3">
             CHINESE UNIVERSITY PROGRAM DIRECTORY

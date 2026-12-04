@@ -63,7 +63,7 @@ export const UniversityDetailPage: React.FC<{ universityId: string }> = ({ unive
 
               <div className="flex items-center gap-3 flex-shrink-0">
                 <a
-                  href={`https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%20admission%20at%20${encodeURIComponent(univ.name)}%20for%20the%202025%20intake.`}
+                  href={`https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%20admission%20at%20${encodeURIComponent(univ.name)}%20for%20the%202027%20intake.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-900/40 transition-all"

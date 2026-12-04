@@ -1,14 +1,15 @@
 ﻿import React from 'react';
-import { ShieldCheck, Award, GraduationCap, CheckCircle2, ArrowRight, Sparkles, Building2, Globe2, FileCheck, Stethoscope, Star } from 'lucide-react';
-import { Link } from '../context/RouterContext';
+import { ShieldCheck, Award, GraduationCap, CheckCircle2, ArrowRight, Sparkles, Globe2 } from 'lucide-react';
+import type { CountryId } from '../context/RouterContext';
 
 interface HeroProps {
   onOpenCalculator: () => void;
+  onSelectCountry?: (country: CountryId) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenCalculator }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onSelectCountry }) => {
   return (
-    <div className="relative overflow-hidden pt-6 pb-16 md:py-24 bg-[#05070B]">
+    <div className="relative overflow-hidden pt-6 pb-14 md:py-20 bg-[#05070B]">
       {/* Background Radial Glow Accents (Faceted Ruby Crimson & Deep Obsidian) */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[450px] bg-red-600/15 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute -top-24 right-0 w-[350px] h-[350px] bg-rose-700/10 blur-[120px] pointer-events-none" />
@@ -23,40 +24,52 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator }) => {
           {/* Institutional Credibility Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/40 border border-red-500/40 text-red-200 text-[10px] sm:text-xs font-bold mb-6 shadow-ruby-subtle backdrop-blur-md max-w-full">
             <Sparkles className="w-3.5 h-3.5 text-red-400 flex-shrink-0 animate-pulse" />
-            <span className="truncate">Authorized Representative of Top Chinese National Universities</span>
+            <span className="truncate">2027 Admissions Open • China & Italy Official Advisory</span>
             <span className="text-red-500/60 hidden sm:inline">•</span>
             <span className="hidden sm:inline text-slate-200 font-semibold">100% PM&DC & MOE Gazetted</span>
           </div>
 
           {/* Master Headline (Cinzel Display Font with Platinum and Ruby Contrast) */}
           <h1 className="brand-font text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.2] mb-5 sm:mb-6">
-            YOUR DIRECT, PM&DC-RECOGNIZED GATEWAY TO <br className="hidden sm:inline" />
-            <span className="text-gradient-red">CHINA'S ELITE MEDICAL & TECH</span> UNIVERSITIES
+            YOUR 2027 GATEWAY TO <br className="hidden sm:inline" />
+            <span className="text-gradient-red">CHINA & ITALY</span> STUDY & SCHOLARSHIPS
           </h1>
 
           {/* Subheading */}
           <p className="text-xs sm:text-base lg:text-lg text-slate-300 font-normal leading-relaxed mb-8 sm:mb-10 max-w-3xl mx-auto px-1">
-            Zero middle-man broker fees. Guaranteed <strong className="text-white font-semibold">100% English-medium</strong> medical admissions, direct university <strong className="text-white font-semibold">JW202/DQ visa forms</strong>, and round-the-clock airport-to-dormitory on-ground support across China.
+            Zero middle-man broker fees. Direct 2027 admissions for <strong className="text-white font-semibold">China</strong> (Language Course, BS/MBBS, MS, PhD & Z-Visa Work Permit Consultancy) and <strong className="text-white font-semibold">Italy</strong> (Study Visa & DSU / MAECI Scholarships Only).
           </p>
 
           {/* High-Impact CTA Row */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-16">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-14">
             <button
-              onClick={onOpenCalculator}
-              className="w-full sm:w-auto px-7 sm:px-9 py-4 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-red-900/40 transition-all flex items-center justify-center gap-2.5 hover:shadow-ruby-glow group"
+              type="button"
+              onClick={() => onSelectCountry?.('china')}
+              className="w-full sm:w-auto px-7 sm:px-8 py-4 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-red-900/40 transition-all flex items-center justify-center gap-2.5 hover:shadow-ruby-glow group"
             >
-              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 group-hover:rotate-12 transition-transform" />
-              <span>Check Eligibility & Fee (60 Seconds)</span>
+              <span className="px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-black">CN</span>
+              <span>Explore China 2027</span>
               <ArrowRight className="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <Link
-              to="/mbbs-in-china"
-              className="w-full sm:w-auto px-6 sm:px-8 py-4 bg-[#0B0F17]/90 hover:bg-[#111622] text-slate-200 hover:text-white font-semibold rounded-xl text-xs sm:text-sm border border-white/10 hover:border-red-500/40 transition-all flex items-center justify-center gap-2 shadow-lg"
+            <button
+              type="button"
+              onClick={() => onSelectCountry?.('italy')}
+              className="w-full sm:w-auto px-7 sm:px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-emerald-950/40 transition-all flex items-center justify-center gap-2.5 group"
             >
-              <Building2 className="w-4 h-4 sm:w-5 sm:h-5 text-red-400 flex-shrink-0" />
-              <span>Explore 43 MOE Medical Colleges</span>
-            </Link>
+              <span className="px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-black">IT</span>
+              <span>Explore Italy Scholarships 2027</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenCalculator}
+              className="w-full sm:w-auto px-6 sm:px-7 py-4 bg-[#0B0F17]/90 hover:bg-[#111622] text-slate-200 hover:text-white font-semibold rounded-xl text-xs sm:text-sm border border-white/10 hover:border-red-500/40 transition-all flex items-center justify-center gap-2 shadow-lg"
+            >
+              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-red-400 flex-shrink-0" />
+              <span>Fee & Eligibility Calculator</span>
+            </button>
           </div>
 
           {/* Institutional Numbers Banner (Credibility Proof) */}

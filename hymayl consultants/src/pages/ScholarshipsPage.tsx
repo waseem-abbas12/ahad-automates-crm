@@ -11,7 +11,7 @@ export const ScholarshipsPage: React.FC = () => {
         <div className="flex items-center gap-2 text-xs text-slate-400 mb-6">
           <Link to="/" className="hover:text-red-400">Home</Link>
           <span>/</span>
-          <span className="text-white font-semibold">Scholarships in China (2025)</span>
+          <span className="text-white font-semibold">China & Italy Scholarships (2027)</span>
         </div>
 
         {/* Hero Banner */}
@@ -21,20 +21,20 @@ export const ScholarshipsPage: React.FC = () => {
           <div className="max-w-3xl relative z-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/60 border border-amber-500/40 text-amber-300 text-xs font-bold mb-4 shadow-lg shadow-amber-950/30">
               <Award className="w-4 h-4 text-amber-400" />
-              <span>CSC & Belt-Road Fully-Funded Opportunities</span>
+              <span>2027 China (CSC & Belt-Road) + Italy (DSU, MAECI & IYT) Scholarships</span>
             </div>
             
             <h1 className="brand-font text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-6">
-              SCHOLARSHIPS IN CHINA FOR <br />
-              <span className="text-gradient-gold">PAKISTANI STUDENTS (2025)</span>
+              2027 SCHOLARSHIPS IN CHINA & ITALY <br />
+              <span className="text-gradient-gold">FOR PAKISTANI STUDENTS</span>
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
-              China offers the world's most generous higher education funding packages for Master's and PhD candidates, covering 100% tuition, luxury single-room accommodation, and monthly living allowances up to 3,500 RMB. Learn how to secure genuine funding.
+              Explore fully-funded 2027 scholarship targets in <strong className="text-white">China</strong> (CSC, Silk Road & Provincial grants up to 3,500 RMB/mo) and <strong className="text-white">Italy</strong> (DSU Regional Scholarships, MAECI & Invest Your Talent in Italy — Study Visa only).
             </p>
 
             <a
-              href="https://wa.me/923000000000?text=Assalam-o-Alaikum%2C%20I%20want%20evaluation%20for%20CSC%20Scholarship%202025"
+              href="https://wa.me/923000000000?text=Assalam-o-Alaikum%2C%20I%20want%20evaluation%20for%202027%20Scholarships%20in%20China%20and%20Italy"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-600 via-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-amber-950/40 transition-all hover:scale-[1.02]"
@@ -90,6 +90,77 @@ export const ScholarshipsPage: React.FC = () => {
               Grants funded by provincial governments (Zhejiang, Jiangsu, Guangdong, Sichuan) offering lump-sum awards up to 30,000 RMB.
             </p>
             <span className="text-xs text-purple-300 font-semibold">All Disciplines</span>
+          </div>
+        </div>
+
+        {/* Italy 2027 Scholarships Target Section */}
+        <div className="mb-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 uppercase tracking-wider">
+                Italy 2027 • Study Visa Only (No Work Permit)
+              </span>
+              <h2 className="brand-font text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                ITALY 2027 SCHOLARSHIP TARGETS
+              </h2>
+            </div>
+            <Link
+              to="/pathway/italy/scholarships"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300"
+            >
+              <span>Open Full Italy Scholarships Guide</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Link
+              to="/pathway/italy/bs"
+              className="p-6 rounded-3xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/50 transition-all shadow-xl block group"
+            >
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-500/30">
+                DSU Regional • BS
+              </span>
+              <h3 className="text-base font-bold text-white mt-3 mb-2 group-hover:text-emerald-400 transition-colors">
+                DSU Bachelor’s Scholarship (2027)
+              </h3>
+              <p className="text-xs text-slate-300 mb-3 leading-relaxed">
+                100% tuition waiver + €6,000–€7,500/yr living grant + dorm/canteen support at Italian public universities.
+              </p>
+              <span className="text-xs text-emerald-400 font-semibold">Study Visa Only →</span>
+            </Link>
+
+            <Link
+              to="/pathway/italy/ms"
+              className="p-6 rounded-3xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/50 transition-all shadow-xl block group"
+            >
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-500/30">
+                MAECI & IYT • MS
+              </span>
+              <h3 className="text-base font-bold text-white mt-3 mb-2 group-hover:text-emerald-400 transition-colors">
+                MAECI, IYT & DSU Master’s (2027)
+              </h3>
+              <p className="text-xs text-slate-300 mb-3 leading-relaxed">
+                Target €900–€1,000/month stipends + tuition exemption in AI, Data Science, Engineering & Management.
+              </p>
+              <span className="text-xs text-emerald-400 font-semibold">Study Visa Only →</span>
+            </Link>
+
+            <Link
+              to="/pathway/italy/phd"
+              className="p-6 rounded-3xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/50 transition-all shadow-xl block group"
+            >
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-500/30">
+                Ministerial Grant • PhD
+              </span>
+              <h3 className="text-base font-bold text-white mt-3 mb-2 group-hover:text-emerald-400 transition-colors">
+                Funded Italian PhD Fellowships (2027)
+              </h3>
+              <p className="text-xs text-slate-300 mb-3 leading-relaxed">
+                National doctoral stipends starting ~€16,243+/yr gross with zero tuition and mobility grants.
+              </p>
+              <span className="text-xs text-emerald-400 font-semibold">Study Visa Only →</span>
+            </Link>
           </div>
         </div>
 

@@ -10,7 +10,7 @@
   ranking: string;
   tuitionFeeRMB: number;
   hostelFeeRMB: number;
-  intakeSeason: 'March 2025' | 'September 2025' | 'Both Intakes Open';
+  intakeSeason: 'March 2027' | 'September 2027' | 'Both Intakes Open';
   seatsRemaining: number;
   hospitalBeds?: number;
   language: '100% English Medium' | 'Bilingual (English + HSK)';
@@ -35,7 +35,7 @@ export const UNIVERSITIES: University[] = [
     ranking: 'Top 30 Medical in China | Double First-Class',
     tuitionFeeRMB: 30000,
     hostelFeeRMB: 4000,
-    intakeSeason: 'September 2025',
+    intakeSeason: 'September 2027',
     seatsRemaining: 18,
     hospitalBeds: 5200,
     language: '100% English Medium',
@@ -89,7 +89,7 @@ export const UNIVERSITIES: University[] = [
     ranking: 'National "Double First-Class" | World Top 400',
     tuitionFeeRMB: 35000,
     hostelFeeRMB: 4500,
-    intakeSeason: 'September 2025',
+    intakeSeason: 'September 2027',
     seatsRemaining: 9,
     hospitalBeds: 10000,
     language: '100% English Medium',
@@ -115,19 +115,19 @@ export const UNIVERSITIES: University[] = [
     ranking: 'Historic Medical Institution Est. 1946',
     tuitionFeeRMB: 32000,
     hostelFeeRMB: 3800,
-    intakeSeason: 'March 2025',
+    intakeSeason: 'March 2027',
     seatsRemaining: 22,
     hospitalBeds: 3800,
     language: '100% English Medium',
     scholarshipCoverage: 'Provincial Government Grant up to 10,000 RMB',
     features: [
-      'March 2025 Spring Intake Open (Save 6 Months)',
+      'March 2027 Spring Intake Open (Save 6 Months)',
       'Highly economical living costs in Liaoning province',
       'Over 25 years of teaching international medical scholars',
       'BDS & Pharmacy options also available'
     ],
     image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
-    badge: 'March 2025 Intake Open'
+    badge: 'March 2027 Intake Open'
   },
   {
     id: 'wenzhou-medical-university',
@@ -141,7 +141,7 @@ export const UNIVERSITIES: University[] = [
     ranking: 'China Top 3 for Ophthalmology & Dentistry (BDS)',
     tuitionFeeRMB: 30000,
     hostelFeeRMB: 4000,
-    intakeSeason: 'September 2025',
+    intakeSeason: 'September 2027',
     seatsRemaining: 11,
     hospitalBeds: 4200,
     language: '100% English Medium',
@@ -166,7 +166,7 @@ export const UNIVERSITIES: University[] = [
     ranking: 'World #44 QS Ranking | China C9 Ivy League',
     tuitionFeeRMB: 28800,
     hostelFeeRMB: 6000,
-    intakeSeason: 'September 2025',
+    intakeSeason: 'September 2027',
     seatsRemaining: 7,
     language: '100% English Medium',
     scholarshipCoverage: 'CSC Type A & B Full Scholarship (Tuition + Free Hostel + 3,000 RMB/mo)',
@@ -191,7 +191,7 @@ export const UNIVERSITIES: University[] = [
     ranking: 'World #5 Best Engineering University (US News)',
     tuitionFeeRMB: 26000,
     hostelFeeRMB: 3500,
-    intakeSeason: 'September 2025',
+    intakeSeason: 'September 2027',
     seatsRemaining: 15,
     language: '100% English Medium',
     scholarshipCoverage: 'Chinese Government Scholarship (CSC) 100% Covered',
@@ -216,7 +216,7 @@ export const UNIVERSITIES: University[] = [
     ranking: 'China C9 Ivy League | World Top 150',
     tuitionFeeRMB: 0,
     hostelFeeRMB: 0,
-    intakeSeason: 'September 2025',
+    intakeSeason: 'September 2027',
     seatsRemaining: 25,
     language: '100% English Medium',
     scholarshipCoverage: '100% Free Tuition + Free Single Room Hostel + 3,500 RMB/month Cash Stipend',

@@ -1,27 +1,39 @@
 ﻿import React from 'react';
 import { Hero } from '../components/Hero';
+import { DestinationHub } from '../components/DestinationHub';
 import { EligibilityCalculator } from '../components/EligibilityCalculator';
 import { FourStepProcess } from '../components/FourStepProcess';
 import { DbcCareerMentorship } from '../components/DbcCareerMentorship';
 import { TrustVault } from '../components/TrustVault';
 import { ParentFAQ } from '../components/ParentFAQ';
 import { UNIVERSITIES, RMB_TO_PKR_RATE } from '../data/universities';
-import { ShieldCheck, Stethoscope, Award, Laptop, ArrowRight, CheckCircle2, Sparkles, Building2, MapPin } from 'lucide-react';
-import { Link } from '../context/RouterContext';
+import { type CountryId, Link, useRouter } from '../context/RouterContext';
+import { ShieldCheck, Stethoscope, Award, Laptop, ArrowRight, Sparkles, MapPin } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
+  const { setSelectedCountry } = useRouter();
+
   const scrollToCalculator = () => {
     const calc = document.getElementById('calculator');
     if (calc) calc.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleHeroCountryJump = (country: CountryId) => {
+    setSelectedCountry(country);
+    const el = document.getElementById('destinations');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <div>
       {/* Master Hero */}
-      <Hero onOpenCalculator={scrollToCalculator} />
+      <Hero onOpenCalculator={scrollToCalculator} onSelectCountry={handleHeroCountryJump} />
+
+      {/* Interactive China vs Italy Country & Program Hub */}
+      <DestinationHub />
 
       {/* Featured Pathways Strip (4 High-Ticket Portals) */}
-      <div className="py-12 bg-[#070A10] border-y border-white/[0.08]">
+      <div className="py-12 bg-[#05070B] border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             

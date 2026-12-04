@@ -25,7 +25,7 @@ export const MbbsChinaPage: React.FC = () => {
           <div className="max-w-3xl relative z-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/60 border border-red-500/30 text-red-300 text-xs font-bold mb-4 shadow-ruby-subtle">
               <ShieldCheck className="w-4 h-4 text-red-400" />
-              <span>Official 2025 Gazette Directory • PM&DC & MOE Recognized</span>
+              <span>Official 2027 Gazette Directory • PM&DC & MOE Recognized</span>
             </div>
             
             <h1 className="brand-font text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-6">
@@ -39,12 +39,12 @@ export const MbbsChinaPage: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%20MBBS%20in%20China%202025"
+                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%20MBBS%20in%20China%202027"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-7 py-4 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-xl shadow-red-900/40 hover:shadow-ruby-glow transition-all"
               >
-                <span>Apply for March / Fall 2025 Intake</span>
+                <span>Apply for March / Fall 2027 Intake</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 

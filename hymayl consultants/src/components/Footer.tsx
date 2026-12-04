@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
             </Link>
 
             <p className="text-xs text-slate-300 leading-relaxed max-w-sm">
-              Pakistan’s premier PM&DC-recognized overseas educational consultancy. Authorized representative for 43 MOE-listed Chinese medical universities and top C9 engineering academies.
+              Pakistan’s premier PM&DC-recognized overseas educational consultancy for 2027 admissions. Authorized representative for 43 MOE-listed Chinese universities (Study & Z-Visa) and top Italian public universities (Study Visa & Scholarships only).
             </p>
 
             <div className="flex items-center gap-2 pt-1 text-[11px] text-slate-400">
@@ -111,7 +111,7 @@ export const Footer: React.FC = () => {
             <span>•</span>
             <Link to="/contact" className="hover:text-red-400">Offices & Maps</Link>
             <span>•</span>
-            <Link to="/apply" className="hover:text-red-400">Apply Online 2025</Link>
+            <Link to="/apply" className="hover:text-red-400">Apply Online 2027</Link>
           </div>
         </div>
       </div>

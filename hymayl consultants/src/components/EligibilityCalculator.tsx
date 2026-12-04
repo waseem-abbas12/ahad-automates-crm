@@ -158,7 +158,7 @@ export const EligibilityCalculator: React.FC = () => {
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { id: 'passed', label: 'Passed 55%+' },
-                    { id: 'appearing', label: 'Awaiting 2025' },
+                    { id: 'appearing', label: 'Awaiting 2027' },
                     { id: 'exempt', label: 'Overseas Student' },
                   ].map(item => (
                     <button
