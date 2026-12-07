@@ -150,12 +150,12 @@ export const CRMProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             api.getSettings().catch(() => null)
           ]);
 
-          if (remoteLeads && remoteLeads.length > 0) setLeads(remoteLeads);
-          if (remoteTasks && remoteTasks.length > 0) setTasks(remoteTasks);
-          if (remoteOutreach && remoteOutreach.length > 0) setOutreach(remoteOutreach);
-          if (remoteNotes && remoteNotes.length > 0) setNotes(remoteNotes);
-          if (remoteAppts && remoteAppts.length > 0) setAppointments(remoteAppts);
-          if (remoteActs && remoteActs.length > 0) setActivities(remoteActs);
+          if (Array.isArray(remoteLeads)) setLeads(remoteLeads);
+          if (Array.isArray(remoteTasks)) setTasks(remoteTasks);
+          if (Array.isArray(remoteOutreach)) setOutreach(remoteOutreach);
+          if (Array.isArray(remoteNotes)) setNotes(remoteNotes);
+          if (Array.isArray(remoteAppts)) setAppointments(remoteAppts);
+          if (Array.isArray(remoteActs)) setActivities(remoteActs);
           if (remoteSettings) {
             if (remoteSettings.profile) setProfile(remoteSettings.profile);
             if (remoteSettings.settings) setSettings(remoteSettings.settings);
@@ -218,7 +218,7 @@ export const CRMProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const addLead = async (leadData: Omit<Lead, 'id' | 'created_at' | 'updated_at' | 'opportunity_score' | 'opportunity_level'>): Promise<Lead> => {
     const score = calculateOpportunityScore(leadData);
-    const newLead: Lead = {
+    let newLead: Lead = {
       ...leadData,
       id: `lead-${Date.now()}`,
       opportunity_score: score,
@@ -227,14 +227,14 @@ export const CRMProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updated_at: new Date().toISOString()
     };
 
-    setLeads(prev => [newLead, ...prev]);
-
-    // Async sync to Backend API
     try {
       if (isBackendConnected) {
-        await api.createLead(leadData);
+        const created = await api.createLead(leadData);
+        if (created?.id) newLead = created;
       }
     } catch {}
+
+    setLeads(prev => [newLead, ...prev]);
 
     const newActivity: Activity = {
       id: `act-${Date.now()}`,
@@ -333,7 +333,7 @@ export const CRMProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     channel,
     message,
     notes: outreachNotes,
-    followupDays = 2,
+    followupDays = 3,
     outcome = 'Sent'
   }: {
     leadId: string;

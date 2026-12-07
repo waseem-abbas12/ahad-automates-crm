@@ -90,6 +90,8 @@ export interface Lead {
   social_linkedin?: string;
   social_twitter?: string;
   owner_linkedin?: string;
+  pain_points?: string[];
+  next_followup_at?: string;
   followup_stage?: number; // 0 = not contacted yet, 1 = 1st follow-up, 2 = 2nd, 3 = 3rd, 4 = finished
   created_at: string;
   updated_at: string;

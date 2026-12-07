@@ -23,7 +23,7 @@ export const MarkContactedModal: React.FC<MarkContactedModalProps> = ({
   const [channel, setChannel] = useState<OutreachChannel>('Email');
   const [notes, setNotes] = useState('');
   const [message, setMessage] = useState('');
-  const [followupDays, setFollowupDays] = useState<number>(2);
+  const [followupDays, setFollowupDays] = useState<number>(3);
   const [completedState, setCompletedState] = useState(false);
 
   if (!lead) return null;
@@ -37,9 +37,9 @@ export const MarkContactedModal: React.FC<MarkContactedModalProps> = ({
   ];
 
   const intervals = [
-    { days: 2, label: 'Every 2 days (Recommended)' },
+    { days: 3, label: 'Every 3 days (Recommended)' },
     { days: 1, label: '+1 day (Urgent)' },
-    { days: 3, label: '+3 days' },
+    { days: 2, label: '+2 days' },
     { days: 7, label: '+1 week' },
     { days: 0, label: 'No follow-up task' }
   ];

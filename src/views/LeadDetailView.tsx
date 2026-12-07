@@ -391,8 +391,33 @@ export const LeadDetailView: React.FC<LeadDetailViewProps> = ({ leadId, onBack }
             <div className="space-y-2.5 text-xs">
               <div className="flex justify-between py-1 border-b border-border/50">
                 <span className="text-muted-foreground">Contact Person</span>
-                <span className="font-semibold text-foreground">{lead.contact_name || '—'}</span>
+                <span className="font-semibold text-foreground">
+                  {lead.contact_name || '—'}{lead.owner_role ? ` (${lead.owner_role})` : ''}
+                </span>
               </div>
+
+              {lead.owner_linkedin && (
+                <div className="flex justify-between py-1 border-b border-border/50">
+                  <span className="text-muted-foreground">Decision Maker LinkedIn</span>
+                  <a href={lead.owner_linkedin} target="_blank" rel="noreferrer" className="text-primary hover:underline flex items-center gap-1">
+                    <span>LinkedIn Profile</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+
+              {Array.isArray(lead.pain_points) && lead.pain_points.length > 0 && (
+                <div className="py-1.5 border-b border-border/50 space-y-1.5">
+                  <span className="text-muted-foreground block">Researched Pain Points</span>
+                  <ul className="space-y-1">
+                    {lead.pain_points.map((p, idx) => (
+                      <li key={idx} className="text-[11px] text-foreground bg-muted/40 border border-border rounded-lg px-2.5 py-1.5">
+                        <span className="font-semibold text-primary">#{idx + 1}:</span> {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="flex justify-between py-1 border-b border-border/50">
                 <span className="text-muted-foreground">Email</span>

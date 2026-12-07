@@ -8,7 +8,7 @@ const subHours = (hours: number) => new Date(now.getTime() - hours * 60 * 60 * 1
 
 export const initialProfile: ProfileSettings = {
   daily_target: 20,
-  followup_interval_days: 2,
+  followup_interval_days: 3,
   monthly_target: 300,
   userName: 'Waseem Abbas',
   userEmail: 'waseem000094@gmail.com',
