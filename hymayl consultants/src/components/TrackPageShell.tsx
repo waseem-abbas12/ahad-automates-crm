@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, GraduationCap, MessageSquare, ShieldAlert, Sparkles } from 'lucide-react';
 import { type CountryId, Link, useRouter } from '../context/RouterContext';
+import { buildWhatsAppHref } from '../config/contact';
 
 interface NavTab {
   slug: string;
@@ -61,7 +62,7 @@ export const TrackPageShell: React.FC<TrackPageShellProps> = ({
     navigate(next === 'italy' ? '/italy' : '/china');
   };
 
-  const whatsappMsg = encodeURIComponent(
+  const whatsappHref = buildWhatsAppHref(
     `Assalam-o-Alaikum Humayl Consultants Team,\n\nI want complete 2027 guidance for:\n• Destination: ${country.toUpperCase()}\n• Program: ${programForApply}\n\nPlease share eligibility, fee/scholarship details, and admission process.`
   );
 
@@ -185,7 +186,7 @@ export const TrackPageShell: React.FC<TrackPageShellProps> = ({
               </button>
 
               <a
-                href={`https://wa.me/923000000000?text=${whatsappMsg}`}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 bg-[#111622] hover:bg-[#161D2C] text-emerald-300 border border-emerald-500/30 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all"

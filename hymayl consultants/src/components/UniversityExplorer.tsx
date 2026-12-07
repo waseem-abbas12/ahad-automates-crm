@@ -2,6 +2,7 @@
 import { UNIVERSITIES, RMB_TO_PKR_RATE } from '../data/universities';
 import { Search, Filter, ShieldCheck, Bed, MapPin, GraduationCap, ArrowUpRight, DollarSign, CheckCircle2, Building2, Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { buildWhatsAppHref } from '../config/contact';
 
 export const UniversityExplorer: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'ALL' | 'MBBS' | 'BDS' | 'TECH_ENGINEERING' | 'SCHOLARSHIP_POSTGRAD'>('MBBS');
@@ -22,10 +23,10 @@ export const UniversityExplorer: React.FC = () => {
   });
 
   const handleInquiry = (univName: string) => {
-    const message = encodeURIComponent(
+    const url = buildWhatsAppHref(
       `Assalam-o-Alaikum Humayl Consultants Team,\n\nI want details regarding admission at *${univName}* for the 2027 intake.\nPlease share the complete fee breakdown, PM&DC NOC eligibility, and document submission requirements.`
     );
-    window.open(`https://wa.me/923000000000?text=${message}`, '_blank');
+    window.open(url, '_blank');
   };
 
   return (

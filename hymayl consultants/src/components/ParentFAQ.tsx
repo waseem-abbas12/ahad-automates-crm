@@ -1,6 +1,7 @@
 ﻿import React, { useState } from 'react';
 import { HelpCircle, ChevronDown, ChevronUp, ShieldCheck, Sparkles } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { CONTACT_PHONE_DISPLAY, buildWhatsAppHref } from '../config/contact';
 
 export const ParentFAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -101,12 +102,12 @@ export const ParentFAQ: React.FC = () => {
             Have a specific concern regarding your child's eligibility or visa documentation?
           </p>
           <a
-            href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20have%20a%20question%20regarding%20admission"
+            href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I have a question regarding admission')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-xs font-bold text-red-400 hover:text-red-300 transition-colors"
           >
-            <span>Ask our Senior Counselor on WhatsApp (+92 300 0000000)</span>
+            <span>Ask our Senior Counselor on WhatsApp ({CONTACT_PHONE_DISPLAY})</span>
             <ChevronDown className="w-3.5 h-3.5 -rotate-90" />
           </a>
         </div>

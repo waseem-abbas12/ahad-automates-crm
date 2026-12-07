@@ -2,6 +2,7 @@
 import { ALL_UNIVERSITIES, EUR_TO_PKR_RATE, RMB_TO_PKR_RATE } from '../data/universities';
 import { Search, MapPin, CheckCircle2, Building2 } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { buildWhatsAppHref } from '../config/contact';
 
 export const ProgramsDirectoryPage: React.FC = () => {
   const [countryFilter, setCountryFilter] = useState<'ALL' | 'china' | 'italy'>('ALL');
@@ -250,7 +251,7 @@ export const ProgramsDirectoryPage: React.FC = () => {
                         Profile
                       </Link>
                       <a
-                        href={`https://wa.me/923000000000?text=Assalam-o-Alaikum%2C%20I%20want%20to%20apply%20for%20${encodeURIComponent(univ.name)}%20(2027%20Intake)`}
+                        href={buildWhatsAppHref(`Assalam-o-Alaikum, I want to apply for ${univ.name} (2027 Intake)`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`flex-1 py-2.5 text-center text-white text-xs font-bold rounded-xl transition-all shadow-md ${

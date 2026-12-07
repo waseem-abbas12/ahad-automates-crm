@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, AlertTriangle, ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { buildWhatsAppHref } from '../config/contact';
 
 export const ScholarshipsPage: React.FC = () => {
   return (
@@ -34,7 +35,7 @@ export const ScholarshipsPage: React.FC = () => {
             </p>
 
             <a
-              href="https://wa.me/923000000000?text=Assalam-o-Alaikum%2C%20I%20want%20evaluation%20for%202027%20Scholarships%20in%20China%20and%20Italy"
+              href={buildWhatsAppHref('Assalam-o-Alaikum, I want evaluation for 2027 Scholarships in China and Italy')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-600 via-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-amber-950/40 transition-all hover:scale-[1.02]"

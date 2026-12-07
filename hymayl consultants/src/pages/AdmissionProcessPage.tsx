@@ -1,6 +1,7 @@
 ﻿import React, { useState } from 'react';
 import { ShieldCheck, CheckCircle2, Sparkles } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { buildWhatsAppHref } from '../config/contact';
 
 export const AdmissionProcessPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'CHINA_X1' | 'CHINA_Z' | 'ITALY_D'>('CHINA_X1');
@@ -209,7 +210,7 @@ export const AdmissionProcessPage: React.FC = () => {
               <span>Apply Online in 60 Seconds</span>
             </Link>
             <a
-              href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20start%20my%202027%20visa%20process"
+              href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I want to start my 2027 visa process')}
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 bg-[#111622] hover:bg-[#161D2C] text-slate-200 hover:text-white font-semibold rounded-xl text-xs sm:text-sm border border-white/10 transition-all"

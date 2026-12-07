@@ -11,6 +11,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { Link, useRouter } from '../context/RouterContext';
+import { CONTACT_PHONE_DISPLAY, CONTACT_TEL_HREF, buildWhatsAppHref } from '../config/contact';
 
 const CHINA_MENU = [
   { label: 'China 2027 Overview', path: '/china' },
@@ -243,7 +244,7 @@ export const Header: React.FC = () => {
             {/* Desktop Action Hub */}
             <div className="hidden sm:flex items-center gap-2.5">
               <a
-                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%202027%20Admissions"
+                href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I want to apply for 2027 Admissions')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 hover:bg-emerald-900/40 text-emerald-300 text-xs font-bold transition-all shadow-sm"
@@ -264,7 +265,7 @@ export const Header: React.FC = () => {
             {/* Mobile Action + Hamburger */}
             <div className="flex xl:hidden items-center gap-2">
               <a
-                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20inquire%20about%202027%20Admissions"
+                href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I want to inquire about 2027 Admissions')}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -369,13 +370,13 @@ export const Header: React.FC = () => {
                   Apply Online for 2027 Admissions
                 </Link>
                 <a
-                  href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%202027%20Admissions"
+                  href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I want to apply for 2027 Admissions')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 font-bold rounded-xl text-xs text-center flex items-center justify-center gap-2"
                 >
                   <MessageSquare className="w-4 h-4 text-emerald-400" />
-                  <span>Chat on WhatsApp (+92 300 0000000)</span>
+                  <span>Chat on WhatsApp ({CONTACT_PHONE_DISPLAY})</span>
                 </a>
               </div>
             </div>
@@ -386,14 +387,14 @@ export const Header: React.FC = () => {
       {/* Floating Bottom Action Bar for Mobile Users */}
       <div className="fixed bottom-0 inset-x-0 z-40 bg-[#070A10]/95 backdrop-blur-2xl border-t border-white/10 p-2 sm:hidden flex items-center justify-around gap-2 shadow-2xl">
         <a
-          href="tel:+923000000000"
+          href={CONTACT_TEL_HREF}
           className="flex-1 py-2.5 px-2 bg-[#111622] border border-white/10 rounded-xl text-center text-[11px] font-bold text-slate-200 flex items-center justify-center gap-1.5"
         >
           <Phone className="w-3.5 h-3.5 text-red-400" />
           <span>Call Desk</span>
         </a>
         <a
-          href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20admission%20details%20for%202027"
+          href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I want admission details for 2027')}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 py-2.5 px-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-center text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-950/40"

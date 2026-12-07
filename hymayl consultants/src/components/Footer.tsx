@@ -1,6 +1,7 @@
 ﻿import React from 'react';
-import { ShieldCheck, Clock } from 'lucide-react';
+import { ShieldCheck, Clock, Phone, MessageSquare } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { CONTACT_PHONE_DISPLAY, CONTACT_TEL_HREF, buildWhatsAppHref } from '../config/contact';
 
 export const Footer: React.FC = () => {
   return (
@@ -81,6 +82,24 @@ export const Footer: React.FC = () => {
               <div>
                 <strong className="text-white block mb-0.5">Islamabad Branch:</strong>
                 <p className="text-[11px] text-slate-400 leading-relaxed">Ground Floor, Beverly Centre, Blue Area, Islamabad.</p>
+              </div>
+              <div className="pt-1 space-y-1.5">
+                <a
+                  href={CONTACT_TEL_HREF}
+                  className="flex items-center gap-1.5 text-slate-200 hover:text-red-400 font-semibold transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-red-400 flex-shrink-0" />
+                  <span>{CONTACT_PHONE_DISPLAY}</span>
+                </a>
+                <a
+                  href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I want admission details for 2027')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span>WhatsApp Official Desk</span>
+                </a>
               </div>
               <div className="pt-1 flex items-center gap-1.5 text-slate-300">
                 <Clock className="w-3.5 h-3.5 text-red-400 flex-shrink-0" />

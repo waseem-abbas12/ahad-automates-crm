@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, MessageSquare, Send, CheckCircle2, ShieldCheck, Building2, Sparkles } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { CONTACT_PHONE_DISPLAY, CONTACT_TEL_HREF, buildWhatsAppHref } from '../config/contact';
 
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -8,17 +9,17 @@ export const ContactPage: React.FC = () => {
     name: '',
     phone: '',
     city: '',
-    program: 'MBBS (English Medium)',
+    program: 'China: MBBS (English Medium)',
     marks: '',
     message: ''
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = encodeURIComponent(
+    const url = buildWhatsAppHref(
       `Assalam-o-Alaikum Humayl Consultants,\n\nI submitted an inquiry through your website:\n• Name: ${formData.name}\n• Phone: ${formData.phone}\n• City: ${formData.city}\n• Program: ${formData.program}\n• Marks %: ${formData.marks}\n• Note: ${formData.message}`
     );
-    window.open(`https://wa.me/923000000000?text=${text}`, '_blank');
+    window.open(url, '_blank');
     setSubmitted(true);
   };
 
@@ -64,7 +65,9 @@ export const ContactPage: React.FC = () => {
               <div className="space-y-2 text-xs text-slate-300 border-t border-white/[0.06] pt-3">
                 <div className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-red-400" />
-                  <span>+92 300 0000000 / +92 42 35780000</span>
+                  <a href={CONTACT_TEL_HREF} className="hover:text-white transition-colors">
+                    {CONTACT_PHONE_DISPLAY} (Call &amp; WhatsApp)
+                  </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-3.5 h-3.5 text-slate-400" />
@@ -85,7 +88,9 @@ export const ContactPage: React.FC = () => {
               <div className="space-y-2 text-xs text-slate-300 border-t border-white/[0.06] pt-3">
                 <div className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-red-400" />
-                  <span>+92 300 0000000</span>
+                  <a href={CONTACT_TEL_HREF} className="hover:text-white transition-colors">
+                    {CONTACT_PHONE_DISPLAY} (Call &amp; WhatsApp)
+                  </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-3.5 h-3.5 text-slate-400" />

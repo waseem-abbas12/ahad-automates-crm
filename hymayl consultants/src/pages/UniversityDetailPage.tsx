@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ALL_UNIVERSITIES, EUR_TO_PKR_RATE, RMB_TO_PKR_RATE } from '../data/universities';
 import { MapPin, CheckCircle2, ArrowLeft, ArrowRight, MessageSquare, Building2, FileText, Check } from 'lucide-react';
 import { Link, useRouter } from '../context/RouterContext';
+import { CONTACT_PHONE_DISPLAY, CONTACT_TEL_HREF, buildWhatsAppHref } from '../config/contact';
 
 export const UniversityDetailPage: React.FC<{ universityId: string }> = ({ universityId }) => {
   const { navigate } = useRouter();
@@ -66,7 +67,7 @@ export const UniversityDetailPage: React.FC<{ universityId: string }> = ({ unive
 
               <div className="flex items-center gap-3 flex-shrink-0">
                 <a
-                  href={`https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%20admission%20at%20${encodeURIComponent(univ.name)}%20for%20the%202027%20intake.`}
+                  href={buildWhatsAppHref(`Assalam-o-Alaikum Humayl Team, I want to apply for admission at ${univ.name} for the 2027 intake.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-900/40 transition-all"
@@ -285,7 +286,7 @@ export const UniversityDetailPage: React.FC<{ universityId: string }> = ({ unive
                 </Link>
 
                 <a
-                  href={`https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20reserve%20a%20seat%20for%20admission%20at%20${encodeURIComponent(univ.name)}.`}
+                  href={buildWhatsAppHref(`Assalam-o-Alaikum Humayl Team, I want to reserve a seat for admission at ${univ.name}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 bg-emerald-950/40 hover:bg-emerald-900/40 border border-emerald-500/40 text-emerald-300 font-bold rounded-xl text-xs text-center flex items-center justify-center gap-2 transition-all"
@@ -296,7 +297,10 @@ export const UniversityDetailPage: React.FC<{ universityId: string }> = ({ unive
               </div>
 
               <div className="text-[11px] text-slate-400 text-center leading-relaxed pt-2">
-                Questions? Call our Lahore desk at <strong className="text-white">+92 42 35780000</strong>
+                Questions? Call or WhatsApp our desk at{' '}
+                <a href={CONTACT_TEL_HREF} className="font-bold text-white hover:text-red-400 transition-colors">
+                  {CONTACT_PHONE_DISPLAY}
+                </a>
               </div>
             </div>
 

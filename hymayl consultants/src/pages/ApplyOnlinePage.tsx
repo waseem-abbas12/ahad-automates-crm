@@ -3,6 +3,7 @@ import { Send, CheckCircle2, ShieldCheck, ArrowRight, UploadCloud, FileText, Che
 import { type CountryId, Link, useRouter } from '../context/RouterContext';
 import { UNIVERSITIES } from '../data/universities';
 import { getPathwaysByCountry } from '../data/pathways';
+import { buildWhatsAppHref } from '../config/contact';
 
 export const ApplyOnlinePage: React.FC = () => {
   const { applyPrefill } = useRouter();
@@ -60,10 +61,10 @@ export const ApplyOnlinePage: React.FC = () => {
     setRefId(generatedRef);
     setSubmitted(true);
 
-    const msg = encodeURIComponent(
+    const url = buildWhatsAppHref(
       `Assalam-o-Alaikum Humayl Admissions Committee,\n\nI submitted an Official Online Application on your website (2027):\n• Application Ref: ${generatedRef}\n• Destination: ${country.toUpperCase()}\n• Applicant: ${formData.name}\n• Guardian: ${formData.guardian}\n• WhatsApp: ${formData.whatsapp}\n• City: ${formData.city}\n• Program: ${formData.program}\n• Target University / Track: ${country === 'china' ? formData.preferredUniv : 'Italian Public University (Study Visa Only)'}\n• Intake: ${formData.intake}\n• FSc / Academic Marks: ${formData.fscMarks}\n• MDCAT / Test Status: ${formData.mdcat}\n\nPlease issue my Provisional 2027 Assessment & Fee/Scholarship Roadmap.`
     );
-    window.open(`https://wa.me/923000000000?text=${msg}`, '_blank');
+    window.open(url, '_blank');
   };
 
   return (
@@ -446,7 +447,7 @@ export const ApplyOnlinePage: React.FC = () => {
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <a
-                  href={`https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Admissions%2C%20my%20application%20reference%20is%20${refId}.%20Please%20verify%20my%20documents.`}
+                  href={buildWhatsAppHref(`Assalam-o-Alaikum Humayl Admissions, my application reference is ${refId}. Please verify my documents.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40"

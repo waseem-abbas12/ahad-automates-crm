@@ -2,6 +2,7 @@
 import { UNIVERSITIES, ITALY_UNIVERSITIES, RMB_TO_PKR_RATE, EUR_TO_PKR_RATE } from '../data/universities';
 import { Calculator, ArrowRight, ShieldCheck, MessageSquare, Sparkles, Building2, MapPin } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { buildWhatsAppHref } from '../config/contact';
 
 type ChinaCat = 'MBBS' | 'BDS' | 'TECH_ENGINEERING' | 'SCHOLARSHIP_POSTGRAD';
 type ItalyCat = 'ITALY_BS' | 'ITALY_MS' | 'ITALY_PHD';
@@ -85,10 +86,10 @@ export const EligibilityCalculator: React.FC = () => {
 
   const handleWhatsAppExport = (univName?: string) => {
     const target = univName || matchingUniversities[0]?.name || (isItaly ? 'Italian Public Universities' : 'China Universities');
-    const message = encodeURIComponent(
+    const url = buildWhatsAppHref(
       `Assalam-o-Alaikum Humayl Consultants Team,\n\nI evaluated my 2027 profile on your website calculator:\n• Country: ${countryMode.toUpperCase()}\n• Program: ${selectedCategory}\n• Marks: ${marksPercentage}%\n• University Preference: ${target}\n\nPlease share official 2027 admission, scholarship, and visa requirements.`
     );
-    window.open(`https://wa.me/923000000000?text=${message}`, '_blank');
+    window.open(url, '_blank');
   };
 
   return (

@@ -2,6 +2,7 @@
 import { UNIVERSITIES, RMB_TO_PKR_RATE } from '../data/universities';
 import { ShieldCheck, Stethoscope, CheckCircle2, AlertTriangle, ArrowRight, BookOpen, Clock, Building2, HelpCircle, Sparkles, MapPin, Award } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { buildWhatsAppHref } from '../config/contact';
 
 export const MbbsChinaPage: React.FC = () => {
   const [currency, setCurrency] = useState<'PKR' | 'RMB'>('PKR');
@@ -39,7 +40,7 @@ export const MbbsChinaPage: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Humayl%20Team%2C%20I%20want%20to%20apply%20for%20MBBS%20in%20China%202027"
+                href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I want to apply for MBBS in China 2027')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-7 py-4 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-xl shadow-red-900/40 hover:shadow-ruby-glow transition-all"
@@ -256,7 +257,7 @@ export const MbbsChinaPage: React.FC = () => {
                         Profile
                       </Link>
                       <a
-                        href={`https://wa.me/923000000000?text=Assalam-o-Alaikum%2C%20I%20want%20to%20apply%20for%20MBBS%20at%20${encodeURIComponent(univ.name)}`}
+                        href={buildWhatsAppHref(`Assalam-o-Alaikum, I want to apply for MBBS at ${univ.name}`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex-1 py-2.5 text-center bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-red-900/30"
