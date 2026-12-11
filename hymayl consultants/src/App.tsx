@@ -26,6 +26,7 @@ import { ItalyBsPage } from './pages/italy/ItalyBsPage';
 import { ItalyMsPage } from './pages/italy/ItalyMsPage';
 import { ItalyPhdPage } from './pages/italy/ItalyPhdPage';
 import { ItalyScholarshipsPage } from './pages/italy/ItalyScholarshipsPage';
+import { MbbsItalyPage } from './pages/italy/MbbsItalyPage';
 
 function AppContent() {
   const { currentPath } = useRouter();
@@ -68,6 +69,9 @@ function AppContent() {
       // Dedicated Italy 2027 Pages (Study Visa Only)
       case '/italy':
         return <ItalyHubPage />;
+      case '/italy/mbbs':
+      case '/pathway/italy/mbbs':
+        return <MbbsItalyPage />;
       case '/italy/bs':
       case '/pathway/italy/bs':
         return <ItalyBsPage />;

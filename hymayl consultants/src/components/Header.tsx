@@ -24,6 +24,7 @@ const CHINA_MENU = [
 
 const ITALY_MENU = [
   { label: 'Italy 2027 Overview', path: '/italy' },
+  { label: 'MBBS in Italy (IMAT 2027)', path: '/italy/mbbs' },
   { label: 'BS / Bachelor’s (Study Visa)', path: '/italy/bs' },
   { label: 'MS / Master’s (DSU & MAECI)', path: '/italy/ms' },
   { label: 'PhD (Funded Study Visa)', path: '/italy/phd' },
@@ -47,10 +48,10 @@ export const Header: React.FC = () => {
   }, [mobileMenuOpen]);
 
   const flatLinks = [
-    { label: 'Universities', path: '/programs' },
+    { label: '7 Countries', path: '/programs' },
     { label: 'Scholarships', path: '/scholarships' },
     { label: 'Visa Guide', path: '/admission-process' },
-    { label: 'MBBS China', path: '/mbbs-in-china' },
+    { label: 'MBBS', path: '/mbbs-in-china' },
     { label: 'About', path: '/about-us' },
     { label: 'Contact', path: '/contact' },
   ];
@@ -70,7 +71,7 @@ export const Header: React.FC = () => {
                 2027 Admissions:
               </span>
               <span className="truncate text-red-100 font-medium">
-                China (Study & Z-Visa) & Italy (Study Visa & Scholarships Only) Now Open
+                Italy, China, Malaysia, Cyprus, USA, UK &amp; NZ (2027) • Safe 3-Part Payment ($500 Start)
               </span>
             </div>
             <div className="flex items-center gap-3 text-[10px] sm:text-xs flex-shrink-0">
@@ -115,18 +116,18 @@ export const Header: React.FC = () => {
                     CONSULTANTS
                   </span>
                 </div>
-                <div className="flex items-center gap-1 text-[9px] sm:text-[10px] text-slate-400 font-medium truncate">
-                  <span className="uppercase text-slate-300 font-semibold tracking-wider">SMC (PVT) LIMITED</span>
-                  <span className="text-slate-600 hidden xs:inline">•</span>
+                <div className="flex items-center gap-1 text-[9px] sm:text-[10px] text-slate-400 font-medium whitespace-nowrap">
+                  <span className="uppercase text-slate-300 font-semibold tracking-wider">SMC (PVT) LTD</span>
+                  <span className="text-slate-600 hidden sm:inline">•</span>
                   <span className="text-red-400/90 hidden sm:inline font-medium">
-                    China & Italy 2027 Overseas Educational Advisory
+                    7 Countries • 2027 Advisory
                   </span>
                 </div>
               </div>
             </Link>
 
             {/* Desktop Nav Items with China & Italy Dropdowns */}
-            <nav className="hidden xl:flex items-center gap-1 text-xs font-semibold text-slate-300">
+            <nav className="hidden xl:flex items-center gap-0.5 text-xs font-semibold text-slate-300 whitespace-nowrap">
               <Link
                 to="/"
                 className={`px-3 py-1.5 rounded-lg transition-all ${
@@ -242,20 +243,20 @@ export const Header: React.FC = () => {
             </nav>
 
             {/* Desktop Action Hub */}
-            <div className="hidden sm:flex items-center gap-2.5">
+            <div className="hidden sm:flex items-center gap-2 flex-shrink-0 whitespace-nowrap">
               <a
                 href={buildWhatsAppHref('Assalam-o-Alaikum Humayl Team, I want to apply for 2027 Admissions')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 hover:bg-emerald-900/40 text-emerald-300 text-xs font-bold transition-all shadow-sm"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 hover:bg-emerald-900/40 text-emerald-300 text-xs font-bold transition-all shadow-sm btn-shimmer"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
-                <span>WhatsApp Desk</span>
+                <span>WhatsApp</span>
               </a>
 
               <Link
                 to="/apply"
-                className="px-4 py-2 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-lg shadow-red-900/40 transition-all hover:shadow-ruby-glow"
+                className="px-3.5 py-2 bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-lg shadow-red-900/40 transition-all hover:shadow-ruby-glow btn-shimmer"
               >
                 <span>Apply Online</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -287,8 +288,19 @@ export const Header: React.FC = () => {
 
           {/* Mobile Fullscreen Overlay Drawer */}
           {mobileMenuOpen && (
-            <div className="xl:hidden fixed inset-x-0 top-[calc(4rem+1px)] sm:top-[calc(5rem+1px)] bottom-0 bg-[#05070B]/98 backdrop-blur-2xl border-t border-white/10 z-50 overflow-y-auto p-4 flex flex-col justify-between">
+            <div className="xl:hidden fixed inset-x-0 top-[calc(4rem+28px)] sm:top-[calc(5rem+28px)] bottom-0 bg-[#05070B]/98 backdrop-blur-2xl border-t border-white/10 z-50 overflow-y-auto p-4 flex flex-col justify-between">
               <div className="space-y-4">
+                <div className="flex items-center justify-between px-1 pb-2 border-b border-white/[0.08]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Navigation Menu</span>
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 text-xs font-semibold text-slate-300 hover:text-white"
+                  >
+                    <X className="w-3.5 h-3.5 text-red-400" />
+                    <span>Close</span>
+                  </button>
+                </div>
                 <Link
                   to="/"
                   onClick={() => setMobileMenuOpen(false)}

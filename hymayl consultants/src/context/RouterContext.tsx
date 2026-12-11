@@ -36,6 +36,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/china/phd': 'PhD in China 2027 Fellowships | Humayl Consultants',
   '/china/work-permit-z-visa': 'China Work Permit (Z-Visa) Consultancy 2027 | Humayl Consultants',
   '/italy': 'Study in Italy 2027 — DSU, MAECI & Study Visa | Humayl Consultants',
+  '/italy/mbbs': 'MBBS in Italy 2027 (IMAT + DSU Scholarship) | Humayl Consultants',
   '/italy/bs': 'Bachelor’s (BS) in Italy 2027 & DSU Scholarships | Humayl Consultants',
   '/italy/ms': 'Master’s (MS) in Italy 2027 & MAECI/IYT | Humayl Consultants',
   '/italy/phd': 'Funded PhD in Italy 2027 | Humayl Consultants',

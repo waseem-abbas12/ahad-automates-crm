@@ -3,6 +3,7 @@ import { Send, CheckCircle2, ShieldCheck, ArrowRight, UploadCloud, FileText, Che
 import { type CountryId, Link, useRouter } from '../context/RouterContext';
 import { UNIVERSITIES } from '../data/universities';
 import { getPathwaysByCountry } from '../data/pathways';
+import { GLOBAL_DESTINATIONS } from '../data/destinations';
 import { buildWhatsAppHref } from '../config/contact';
 
 export const ApplyOnlinePage: React.FC = () => {
@@ -12,6 +13,13 @@ export const ApplyOnlinePage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [refId, setRefId] = useState('');
   const [country, setCountry] = useState<CountryId>(initialCountry);
+  const [selectedDestination, setSelectedDestination] = useState<string>(
+    applyPrefill?.programTitle?.includes('Italy') || initialCountry === 'italy'
+      ? 'Italy ($1,000 Study / $2,500 MBBS)'
+      : 'China ($1,500 Fully Funded / Study)'
+  );
+  const [applicantDesk, setApplicantDesk] = useState<'Pakistan / Intl (Matric & Inter)' | 'Nigeria (WAEC / NECO / BSc 2.2)'>('Pakistan / Intl (Matric & Inter)');
+  const [paymentPlanChoice, setPaymentPlanChoice] = useState<'3-Part Safe Plan ($500 Start -> $1,000 Admission -> $1,000 Visa)' | 'Standard Country Package ($1,000 - $1,500)'>('3-Part Safe Plan ($500 Start -> $1,000 Admission -> $1,000 Visa)');
   const [formData, setFormData] = useState({
     name: '',
     guardian: '',
@@ -62,7 +70,7 @@ export const ApplyOnlinePage: React.FC = () => {
     setSubmitted(true);
 
     const url = buildWhatsAppHref(
-      `Assalam-o-Alaikum Humayl Admissions Committee,\n\nI submitted an Official Online Application on your website (2027):\n• Application Ref: ${generatedRef}\n• Destination: ${country.toUpperCase()}\n• Applicant: ${formData.name}\n• Guardian: ${formData.guardian}\n• WhatsApp: ${formData.whatsapp}\n• City: ${formData.city}\n• Program: ${formData.program}\n• Target University / Track: ${country === 'china' ? formData.preferredUniv : 'Italian Public University (Study Visa Only)'}\n• Intake: ${formData.intake}\n• FSc / Academic Marks: ${formData.fscMarks}\n• MDCAT / Test Status: ${formData.mdcat}\n\nPlease issue my Provisional 2027 Assessment & Fee/Scholarship Roadmap.`
+      `Assalam-o-Alaikum Humayl Admissions Committee,\n\nI submitted an Official Online Application on your website (2027):\n• Application Ref: ${generatedRef}\n• Applicant Desk: ${applicantDesk}\n• Destination Package: ${selectedDestination}\n• Payment Plan: ${paymentPlanChoice}\n• Applicant: ${formData.name}\n• Guardian: ${formData.guardian}\n• WhatsApp: ${formData.whatsapp}\n• City: ${formData.city}\n• Program: ${formData.program}\n• Target University / Track: ${country === 'china' ? formData.preferredUniv : selectedDestination}\n• Intake: ${formData.intake}\n• FSc / WAEC Marks: ${formData.fscMarks}\n• Test / IELTS Status: ${formData.mdcat}\n\nPlease issue my Provisional 2027 Assessment & Part 1 Start Details.`
     );
     window.open(url, '_blank');
   };
@@ -277,6 +285,67 @@ export const ApplyOnlinePage: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="sm:col-span-2">
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Applicant Education System</label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {(['Pakistan / Intl (Matric & Inter)', 'Nigeria (WAEC / NECO / BSc 2.2)'] as const).map((desk) => (
+                            <button
+                              key={desk}
+                              type="button"
+                              onClick={() => setApplicantDesk(desk)}
+                              className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition-all text-left ${
+                                applicantDesk === desk
+                                  ? 'border-red-500 bg-red-950/60 text-white'
+                                  : 'border-white/10 bg-[#111622] text-slate-300 hover:text-white'
+                              }`}
+                            >
+                              {desk}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:col-span-2">
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-300 mb-1">Global Destination (7 Countries)</label>
+                          <select
+                            value={selectedDestination}
+                            onChange={e => {
+                              const val = e.target.value;
+                              setSelectedDestination(val);
+                              if (val.startsWith('China')) handleCountryChange('china');
+                              else handleCountryChange('italy');
+                            }}
+                            className="w-full bg-[#111622] border border-white/10 rounded-xl px-4 py-3 sm:py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
+                          >
+                            {GLOBAL_DESTINATIONS.map(d => (
+                              <option key={d.id} value={`${d.name} (${d.consultancyFee})`}>
+                                {d.name} — {d.consultancyFee}
+                              </option>
+                            ))}
+                            <option value="MBBS in Italy (IMAT 2027 — $2,500 3-Part Plan)">
+                              MBBS in Italy (IMAT 2027 — $2,500 3-Part Plan)
+                            </option>
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-300 mb-1">Preferred Payment Plan</label>
+                          <select
+                            value={paymentPlanChoice}
+                            onChange={e => setPaymentPlanChoice(e.target.value as typeof paymentPlanChoice)}
+                            className="w-full bg-[#111622] border border-white/10 rounded-xl px-4 py-3 sm:py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
+                          >
+                            <option value="3-Part Safe Plan ($500 Start -> $1,000 Admission -> $1,000 Visa)">
+                              3-Part Safe Plan ($500 Start → $1k Admission → $1k Visa)
+                            </option>
+                            <option value="Standard Country Package ($1,000 - $1,500)">
+                              Standard Country Package ($1,000 – $1,500)
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+
                     <div>
                       <label className="block text-xs font-semibold text-slate-300 mb-1">Destination Country</label>
                       <div className="grid grid-cols-2 gap-2">

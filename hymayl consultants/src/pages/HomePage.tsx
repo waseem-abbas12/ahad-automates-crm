@@ -1,5 +1,8 @@
 ﻿import React from 'react';
 import { Hero } from '../components/Hero';
+import { GlobalMarqueeBanner } from '../components/GlobalMarqueeBanner';
+import { GlobalDestinationsSection } from '../components/GlobalDestinationsSection';
+import { SafePaymentPlanSection } from '../components/SafePaymentPlanSection';
 import { DestinationHub } from '../components/DestinationHub';
 import { EligibilityCalculator } from '../components/EligibilityCalculator';
 import { FourStepProcess } from '../components/FourStepProcess';
@@ -20,6 +23,15 @@ export const HomePage: React.FC = () => {
     <div>
       {/* Master Hero */}
       <Hero onOpenCalculator={scrollToCalculator} />
+
+      {/* Live Dual-Track Marquee */}
+      <GlobalMarqueeBanner />
+
+      {/* Interactive 7 Global Countries Explorer */}
+      <GlobalDestinationsSection />
+
+      {/* Safe 3-Part Payment Plan + Italy MBBS 2027 */}
+      <SafePaymentPlanSection />
 
       {/* Interactive China vs Italy Country & Program Hub */}
       <DestinationHub />

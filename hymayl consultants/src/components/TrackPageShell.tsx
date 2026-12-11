@@ -20,6 +20,7 @@ const CHINA_TABS: NavTab[] = [
 
 const ITALY_TABS: NavTab[] = [
   { slug: 'hub', label: 'Italy Overview', path: '/italy' },
+  { slug: 'mbbs', label: 'MBBS in Italy (IMAT)', path: '/italy/mbbs' },
   { slug: 'bs', label: 'BS / Bachelor’s', path: '/italy/bs' },
   { slug: 'ms', label: 'MS / Master’s', path: '/italy/ms' },
   { slug: 'phd', label: 'PhD (Funded)', path: '/italy/phd' },

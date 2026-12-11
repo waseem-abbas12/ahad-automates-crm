@@ -61,6 +61,7 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2">
               <li><Link to="/italy" className="hover:text-emerald-400 transition-colors block py-0.5">Italy 2027 Overview</Link></li>
+              <li><Link to="/italy/mbbs" className="hover:text-emerald-400 transition-colors block py-0.5">MBBS in Italy (IMAT 2027)</Link></li>
               <li><Link to="/italy/bs" className="hover:text-emerald-400 transition-colors block py-0.5">BS / Bachelor’s (DSU)</Link></li>
               <li><Link to="/italy/ms" className="hover:text-emerald-400 transition-colors block py-0.5">MS / Master’s (MAECI & IYT)</Link></li>
               <li><Link to="/italy/phd" className="hover:text-emerald-400 transition-colors block py-0.5">Funded PhD Fellowships</Link></li>
