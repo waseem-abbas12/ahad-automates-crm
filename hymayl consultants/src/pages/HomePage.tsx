@@ -12,6 +12,7 @@ import { ParentFAQ } from '../components/ParentFAQ';
 import { UNIVERSITIES, RMB_TO_PKR_RATE } from '../data/universities';
 import { Link } from '../context/RouterContext';
 import { ShieldCheck, Stethoscope, Award, Laptop, ArrowRight, Sparkles, MapPin } from 'lucide-react';
+import { Reveal, SpotlightCard } from '../components/MotionPrimitives';
 
 export const HomePage: React.FC = () => {
   const scrollToCalculator = () => {
@@ -40,10 +41,10 @@ export const HomePage: React.FC = () => {
       <div className="py-12 bg-[#05070B] border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            
+            <Reveal delay={40}>
             <Link
               to="/mbbs-in-china"
-              className="p-5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-red-500/50 transition-all duration-300 group flex items-start gap-4 hover:shadow-ruby-subtle"
+              className="h-full p-5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-red-500/50 transition-all duration-300 group flex items-start gap-4 hover:shadow-ruby-subtle spotlight-card"
             >
               <div className="w-11 h-11 rounded-xl bg-red-950/70 border border-red-500/40 flex items-center justify-center text-red-400 flex-shrink-0 group-hover:scale-110 transition-transform">
                 <Stethoscope className="w-5 h-5" />
@@ -56,10 +57,12 @@ export const HomePage: React.FC = () => {
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">43 MOE English Medical Colleges with guaranteed PM&DC NOC.</p>
               </div>
             </Link>
+            </Reveal>
 
+            <Reveal delay={110}>
             <Link
               to="/programs"
-              className="p-5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-red-500/50 transition-all duration-300 group flex items-start gap-4 hover:shadow-ruby-subtle"
+              className="h-full p-5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-red-500/50 transition-all duration-300 group flex items-start gap-4 hover:shadow-ruby-subtle spotlight-card"
             >
               <div className="w-11 h-11 rounded-xl bg-red-950/70 border border-red-500/40 flex items-center justify-center text-red-400 flex-shrink-0 group-hover:scale-110 transition-transform">
                 <Laptop className="w-5 h-5" />
@@ -72,10 +75,12 @@ export const HomePage: React.FC = () => {
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">World Top 50 Tech, Robotics & Software degrees taught in English.</p>
               </div>
             </Link>
+            </Reveal>
 
+            <Reveal delay={180}>
             <Link
               to="/scholarships"
-              className="p-5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-amber-500/50 transition-all duration-300 group flex items-start gap-4 hover:shadow-lg"
+              className="h-full p-5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-amber-500/50 transition-all duration-300 group flex items-start gap-4 hover:shadow-lg spotlight-card"
             >
               <div className="w-11 h-11 rounded-xl bg-amber-950/70 border border-amber-500/40 flex items-center justify-center text-amber-400 flex-shrink-0 group-hover:scale-110 transition-transform">
                 <Award className="w-5 h-5" />
@@ -88,10 +93,12 @@ export const HomePage: React.FC = () => {
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">100% Free Tuition + Luxury Dormitory + Monthly Stipend up to 3,500 RMB.</p>
               </div>
             </Link>
+            </Reveal>
 
+            <Reveal delay={250}>
             <Link
               to="/life-in-china"
-              className="p-5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/50 transition-all duration-300 group flex items-start gap-4 hover:shadow-lg"
+              className="h-full p-5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/50 transition-all duration-300 group flex items-start gap-4 hover:shadow-lg spotlight-card"
             >
               <div className="w-11 h-11 rounded-xl bg-emerald-950/70 border border-emerald-500/40 flex items-center justify-center text-emerald-400 flex-shrink-0 group-hover:scale-110 transition-transform">
                 <ShieldCheck className="w-5 h-5" />
@@ -104,6 +111,7 @@ export const HomePage: React.FC = () => {
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">Dedicated Muslim canteens & biometric-guarded female student dorms.</p>
               </div>
             </Link>
+            </Reveal>
 
           </div>
         </div>
@@ -115,7 +123,8 @@ export const HomePage: React.FC = () => {
       {/* Featured Medical Universities Showcase */}
       <div className="py-20 bg-[#05070B] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-500/30 text-red-400 text-xs font-bold mb-3">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -136,15 +145,16 @@ export const HomePage: React.FC = () => {
               <span>Explore All 43 Universities</span>
               <ArrowRight className="w-4 h-4 text-red-400 group-hover:translate-x-1 transition-transform" />
             </Link>
-          </div>
+            </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {UNIVERSITIES.slice(0, 3).map(univ => {
+            {UNIVERSITIES.slice(0, 3).map((univ, idx) => {
               const tuitionPKR = Math.round(univ.tuitionFeeRMB * RMB_TO_PKR_RATE);
               return (
-                <div 
-                  key={univ.id} 
-                  className="rounded-3xl bg-[#0B0F17] border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:shadow-2xl hover:shadow-red-950/30"
+                <Reveal key={univ.id} delay={idx * 100}>
+                <SpotlightCard
+                  className="h-full rounded-3xl bg-[#0B0F17] border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:shadow-2xl hover:shadow-red-950/30"
                 >
                   <Link to={`/university/${univ.id}`} className="h-48 relative overflow-hidden block">
                     <img 
@@ -203,14 +213,15 @@ export const HomePage: React.FC = () => {
 
                       <Link
                         to={`/university/${univ.id}`}
-                        className="px-4 py-2 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-lg shadow-red-900/30"
+                        className="px-4 py-2 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-lg shadow-red-900/30 btn-shimmer"
                       >
                         <span>Details & Profile</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   </div>
-                </div>
+                </SpotlightCard>
+                </Reveal>
               );
             })}
           </div>

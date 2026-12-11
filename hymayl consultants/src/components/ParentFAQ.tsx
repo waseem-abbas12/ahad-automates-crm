@@ -1,7 +1,7 @@
 ﻿import React, { useState } from 'react';
-import { HelpCircle, ChevronDown, ChevronUp, ShieldCheck, Sparkles } from 'lucide-react';
-import { Link } from '../context/RouterContext';
+import { HelpCircle, ChevronDown } from 'lucide-react';
 import { CONTACT_PHONE_DISPLAY, buildWhatsAppHref } from '../config/contact';
+import { Reveal } from './MotionPrimitives';
 
 export const ParentFAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -50,6 +50,7 @@ export const ParentFAQ: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
+        <Reveal>
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/50 border border-red-500/30 text-red-300 text-xs font-bold mb-3 shadow-ruby-subtle">
             <HelpCircle className="w-3.5 h-3.5 text-red-400" />
@@ -62,14 +63,15 @@ export const ParentFAQ: React.FC = () => {
             Every critical parental concern addressed with official PM&DC and Chinese MOE factual verification.
           </p>
         </div>
+        </Reveal>
 
         {/* Accordions */}
         <div className="space-y-3.5">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
+              <Reveal key={idx} delay={idx * 45}>
               <div
-                key={idx}
                 className="rounded-2xl sm:rounded-3xl bg-[#0B0F17] border border-white/10 overflow-hidden transition-all duration-300 hover:border-red-500/30 shadow-lg"
               >
                 <button
@@ -79,19 +81,26 @@ export const ParentFAQ: React.FC = () => {
                   <span className="text-sm sm:text-base font-bold text-white">
                     {faq.q}
                   </span>
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-transform ${
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${
                     isOpen ? 'bg-red-600 text-white rotate-180 shadow-md' : 'bg-[#111622] text-slate-400'
                   }`}>
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/[0.06] bg-[#080B11]/50">
-                    <p>{faq.a}</p>
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/[0.06] bg-[#080B11]/50">
+                      <p>{faq.a}</p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
+              </Reveal>
             );
           })}
         </div>

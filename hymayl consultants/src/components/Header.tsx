@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Link, useRouter } from '../context/RouterContext';
 import { CONTACT_PHONE_DISPLAY, CONTACT_TEL_HREF, buildWhatsAppHref } from '../config/contact';
+import { ScrollProgressBar } from './MotionPrimitives';
 
 const CHINA_MENU = [
   { label: 'China 2027 Overview', path: '/china' },
@@ -61,6 +62,7 @@ export const Header: React.FC = () => {
 
   return (
     <>
+      <ScrollProgressBar />
       <header className="sticky top-0 z-50 w-full bg-[#05070B]/95 backdrop-blur-2xl border-b border-white/[0.08] transition-all">
         {/* Top Advisory Ticker */}
         <div className="bg-gradient-to-r from-[#7F1D1D] via-[#DC2626] to-[#991B1B] text-white text-[11px] sm:text-xs font-medium py-1.5 px-3 sm:px-4 shadow-sm">

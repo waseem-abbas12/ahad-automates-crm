@@ -8,9 +8,10 @@ import {
   Sparkles,
   Globe2,
   Lock,
+  ChevronDown,
 } from 'lucide-react';
 import { Link } from '../context/RouterContext';
-import { AnimatedCounter, Reveal } from './MotionPrimitives';
+import { AnimatedCounter, Reveal, SpotlightCard, StaggerText } from './MotionPrimitives';
 
 interface HeroProps {
   onOpenCalculator: () => void;
@@ -39,15 +40,29 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator }) => {
             </div>
           </Reveal>
 
-          {/* Master Headline */}
-          <Reveal delay={80}>
-            <h1 className="brand-font text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.18] mb-5 sm:mb-6">
-              YOUR 2027 GATEWAY TO{' '}
-              <span className="text-gradient-red animate-gradient-text">GLOBAL STUDY</span>{' '}
-              &amp; FULLY FUNDED{' '}
-              <span className="text-gradient-gold">SCHOLARSHIPS</span>
-            </h1>
-          </Reveal>
+          {/* Master Headline with Word-by-Word Rise */}
+          <h1 className="brand-font text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.18] mb-5 sm:mb-6">
+            <StaggerText
+              text="YOUR 2027 GATEWAY TO"
+              baseDelay={40}
+            />{' '}
+            <StaggerText
+              text="GLOBAL STUDY"
+              highlightWords={['GLOBAL', 'STUDY']}
+              highlightClassName="text-gradient-red animate-gradient-text"
+              baseDelay={200}
+            />{' '}
+            <StaggerText
+              text="& FULLY FUNDED"
+              baseDelay={310}
+            />{' '}
+            <StaggerText
+              text="SCHOLARSHIPS"
+              highlightWords={['SCHOLARSHIPS']}
+              highlightClassName="text-gradient-gold animate-gradient-text"
+              baseDelay={430}
+            />
+          </h1>
 
           {/* Subheading */}
           <Reveal delay={150}>
@@ -121,44 +136,55 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator }) => {
           {/* Trust Matrix Banner */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 text-left">
             <Reveal delay={100}>
-              <div className="h-full p-4 sm:p-5 rounded-2xl bg-[#0B0F17]/95 border border-white/[0.08] glass-panel-hover group">
-                <div className="w-10 h-10 rounded-xl bg-red-950/60 border border-red-500/30 flex items-center justify-center mb-3 text-red-400 group-hover:scale-110 transition-transform">
+              <SpotlightCard className="h-full p-4 sm:p-5 rounded-2xl bg-[#0B0F17]/95 border border-white/[0.08] hover:border-red-500/45 group" spotlightColor="rgba(220, 38, 38, 0.18)">
+                <div className="w-10 h-10 rounded-xl bg-red-950/60 border border-red-500/30 flex items-center justify-center mb-3 text-red-400 group-hover:scale-110 transition-transform animate-icon-float">
                   <Lock className="w-5 h-5" />
                 </div>
                 <div className="text-white font-bold text-sm mb-1">3-Part Safe Payment</div>
                 <div className="text-xs text-slate-400 leading-relaxed">Pay $500 to start, $1,000 AFTER Admission Letter, and $1,000 ONLY AFTER Visa Approval.</div>
-              </div>
+              </SpotlightCard>
             </Reveal>
 
             <Reveal delay={180}>
-              <div className="h-full p-4 sm:p-5 rounded-2xl bg-[#0B0F17]/95 border border-white/[0.08] glass-panel-hover group">
-                <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center mb-3 text-emerald-400 group-hover:scale-110 transition-transform">
+              <SpotlightCard className="h-full p-4 sm:p-5 rounded-2xl bg-[#0B0F17]/95 border border-white/[0.08] hover:border-emerald-500/45 group" spotlightColor="rgba(16, 185, 129, 0.18)">
+                <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center mb-3 text-emerald-400 group-hover:scale-110 transition-transform animate-icon-float">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div className="text-white font-bold text-sm mb-1">No IELTS Tracks</div>
                 <div className="text-xs text-slate-400 leading-relaxed">Italy, China, Malaysia &amp; Cyprus admissions available without IELTS — plus USA, UK &amp; NZ IELTS tracks.</div>
-              </div>
+              </SpotlightCard>
             </Reveal>
 
             <Reveal delay={260}>
-              <div className="h-full p-4 sm:p-5 rounded-2xl bg-[#0B0F17]/95 border border-white/[0.08] glass-panel-hover group">
-                <div className="w-10 h-10 rounded-xl bg-amber-950/60 border border-amber-500/30 flex items-center justify-center mb-3 text-amber-400 group-hover:scale-110 transition-transform">
+              <SpotlightCard className="h-full p-4 sm:p-5 rounded-2xl bg-[#0B0F17]/95 border border-white/[0.08] hover:border-amber-500/45 group" spotlightColor="rgba(245, 158, 11, 0.18)">
+                <div className="w-10 h-10 rounded-xl bg-amber-950/60 border border-amber-500/30 flex items-center justify-center mb-3 text-amber-400 group-hover:scale-110 transition-transform animate-icon-float">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div className="text-white font-bold text-sm mb-1">Pakistan &amp; Nigeria</div>
                 <div className="text-xs text-slate-400 leading-relaxed">Dedicated desks for Pakistani (Matric/FSc/PM&amp;DC) and Nigerian (WAEC/NECO/MDCN) scholars.</div>
-              </div>
+              </SpotlightCard>
             </Reveal>
 
             <Reveal delay={340}>
-              <div className="h-full p-4 sm:p-5 rounded-2xl bg-[#0B0F17]/95 border border-white/[0.08] glass-panel-hover group">
-                <div className="w-10 h-10 rounded-xl bg-red-950/60 border border-red-500/30 flex items-center justify-center mb-3 text-red-400 group-hover:scale-110 transition-transform">
+              <SpotlightCard className="h-full p-4 sm:p-5 rounded-2xl bg-[#0B0F17]/95 border border-white/[0.08] hover:border-red-500/45 group" spotlightColor="rgba(220, 38, 38, 0.18)">
+                <div className="w-10 h-10 rounded-xl bg-red-950/60 border border-red-500/30 flex items-center justify-center mb-3 text-red-400 group-hover:scale-110 transition-transform animate-icon-float">
                   <Award className="w-5 h-5" />
                 </div>
                 <div className="text-white font-bold text-sm mb-1">Fully Funded Scholarships</div>
                 <div className="text-xs text-slate-400 leading-relaxed">Italy DSU (€7,200/yr + Free Tuition) &amp; China CSC (Free Tuition + Hostel + 3,500 RMB/mo).</div>
-              </div>
+              </SpotlightCard>
             </Reveal>
+          </div>
+
+          {/* Animated Scroll Indicator */}
+          <div className="mt-10 flex justify-center">
+            <a
+              href="#global-countries"
+              className="inline-flex flex-col items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition-colors"
+            >
+              <span>Scroll to Explore 7 Countries</span>
+              <ChevronDown className="w-4 h-4 text-red-400 animate-bounce-subtle" />
+            </a>
           </div>
         </div>
       </div>

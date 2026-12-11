@@ -11,7 +11,7 @@ import {
 import { ITALY_MBBS_2027, SAFE_THREE_PART_PAYMENT_PLAN } from '../data/destinations';
 import { buildWhatsAppHref } from '../config/contact';
 import { Link } from '../context/RouterContext';
-import { Reveal } from './MotionPrimitives';
+import { Reveal, SpotlightCard } from './MotionPrimitives';
 
 export const SafePaymentPlanSection: React.FC = () => {
   return (
@@ -56,9 +56,16 @@ export const SafePaymentPlanSection: React.FC = () => {
                   ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
                   : 'bg-sky-950/80 text-sky-300 border-sky-500/40';
 
+            const spotlightTint =
+              step.badgeColor === 'amber'
+                ? 'rgba(245, 158, 11, 0.16)'
+                : step.badgeColor === 'emerald'
+                  ? 'rgba(16, 185, 129, 0.16)'
+                  : 'rgba(56, 189, 248, 0.16)';
+
             return (
               <Reveal key={step.part} delay={index * 110}>
-                <div className={`h-full p-6 sm:p-7 rounded-3xl bg-[#0B0F17] border ${borderCls} transition-all duration-300 flex flex-col justify-between glass-panel-hover`}>
+                <SpotlightCard spotlightColor={spotlightTint} className={`h-full p-6 sm:p-7 rounded-3xl bg-[#0B0F17] border ${borderCls} transition-all duration-300 flex flex-col justify-between`}>
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span className={`px-3 py-1 rounded-full text-[11px] font-bold border ${pillCls}`}>
@@ -79,7 +86,7 @@ export const SafePaymentPlanSection: React.FC = () => {
                       ))}
                     </ul>
                   </div>
-                </div>
+                </SpotlightCard>
               </Reveal>
             );
           })}

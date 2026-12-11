@@ -1,16 +1,17 @@
 ﻿import React from 'react';
-import { Stethoscope, Laptop, Users2, Award, BookOpen, Compass, CheckCircle2, ArrowRight } from 'lucide-react';
-import { Link } from '../context/RouterContext';
+import { Stethoscope, Laptop, Users2, Award, Compass, CheckCircle2 } from 'lucide-react';
+import { Reveal, SpotlightCard } from './MotionPrimitives';
 
 export const DbcCareerMentorship: React.FC = () => {
   return (
     <div id="career" className="py-20 bg-[#05070B] relative overflow-hidden">
       {/* Decorative Glow */}
-      <div className="absolute top-1/2 -right-40 w-96 h-96 bg-red-600/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/2 -right-40 w-96 h-96 bg-red-600/10 rounded-full blur-[130px] pointer-events-none animate-float-orb" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
+        <Reveal>
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/50 border border-red-500/30 text-red-300 text-xs font-bold mb-3 shadow-ruby-subtle">
             <Compass className="w-3.5 h-3.5 text-red-400" />
@@ -23,12 +24,14 @@ export const DbcCareerMentorship: React.FC = () => {
             Other agencies disappear the moment you board your flight. At Humayl Consultants, we walk with you through every clinical rotation, NLE exam preparation, and hospital house job placement.
           </p>
         </div>
+        </Reveal>
 
         {/* 3 Major Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           {/* Pillar 1: Medical NLE Track */}
-          <div className="bg-[#0B0F17] p-8 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30">
+          <Reveal delay={60}>
+          <SpotlightCard className="h-full bg-[#0B0F17] p-8 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30">
             <div>
               <div className="w-12 h-12 rounded-2xl bg-red-950/70 border border-red-500/40 flex items-center justify-center text-red-400 mb-6 group-hover:scale-105 transition-transform">
                 <Stethoscope className="w-6 h-6" />
@@ -65,10 +68,12 @@ export const DbcCareerMentorship: React.FC = () => {
                 <span>92% First-Attempt NLE Pass Ratio for Our Alumni</span>
               </span>
             </div>
-          </div>
+          </SpotlightCard>
+          </Reveal>
 
           {/* Pillar 2: 1-on-1 Senior Student Mentor */}
-          <div className="bg-[#0B0F17] p-8 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30">
+          <Reveal delay={160}>
+          <SpotlightCard className="h-full bg-[#0B0F17] p-8 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30">
             <div>
               <div className="w-12 h-12 rounded-2xl bg-red-950/70 border border-red-500/40 flex items-center justify-center text-red-400 mb-6 group-hover:scale-105 transition-transform">
                 <Users2 className="w-6 h-6" />
@@ -105,10 +110,12 @@ export const DbcCareerMentorship: React.FC = () => {
                 <span>Active Across 18 Major Chinese University Cities</span>
               </span>
             </div>
-          </div>
+          </SpotlightCard>
+          </Reveal>
 
           {/* Pillar 3: Tech & Engineering Corporate Nexus */}
-          <div className="bg-[#0B0F17] p-8 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30">
+          <Reveal delay={260}>
+          <SpotlightCard className="h-full bg-[#0B0F17] p-8 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30">
             <div>
               <div className="w-12 h-12 rounded-2xl bg-red-950/70 border border-red-500/40 flex items-center justify-center text-red-400 mb-6 group-hover:scale-105 transition-transform">
                 <Laptop className="w-6 h-6" />
@@ -145,7 +152,8 @@ export const DbcCareerMentorship: React.FC = () => {
                 <span>Global Alumni Network in 12+ Countries</span>
               </span>
             </div>
-          </div>
+          </SpotlightCard>
+          </Reveal>
 
         </div>
 

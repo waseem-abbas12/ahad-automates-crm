@@ -1,6 +1,7 @@
 ﻿import React from 'react';
-import { UserCheck, FileCheck2, Stamp, PlaneTakeoff, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import { UserCheck, FileCheck2, Stamp, PlaneTakeoff, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Link } from '../context/RouterContext';
+import { Reveal } from './MotionPrimitives';
 
 export const FourStepProcess: React.FC = () => {
   const steps = [
@@ -43,6 +44,7 @@ export const FourStepProcess: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
+        <Reveal>
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/50 border border-red-500/30 text-red-300 text-xs font-bold mb-3 shadow-ruby-subtle">
             <ShieldCheck className="w-3.5 h-3.5 text-red-400" />
@@ -55,16 +57,17 @@ export const FourStepProcess: React.FC = () => {
             Every milestone is tracked with complete transparency. You pay official fees directly to the university corporate account — never to an unverified individual.
           </p>
         </div>
+        </Reveal>
 
         {/* 4 Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
+              <Reveal key={idx} delay={idx * 100}>
               <Link
-                key={idx}
                 to="/admission-process"
-                className="relative bg-[#0B0F17] p-6 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30"
+                className="h-full relative bg-[#0B0F17] p-6 rounded-3xl border border-white/10 hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl hover:shadow-red-950/30 spotlight-card"
               >
                 <div>
                   {/* Top Row: Number & Tag */}
@@ -78,7 +81,7 @@ export const FourStepProcess: React.FC = () => {
                   </div>
 
                   {/* Icon */}
-                  <div className="w-12 h-12 rounded-2xl bg-red-950/60 border border-red-500/30 flex items-center justify-center text-red-400 mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-red-950/60 border border-red-500/30 flex items-center justify-center text-red-400 mb-4 group-hover:scale-110 transition-transform animate-icon-float">
                     <Icon className="w-6 h-6" />
                   </div>
 
@@ -97,6 +100,7 @@ export const FourStepProcess: React.FC = () => {
                   <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
+              </Reveal>
             );
           })}
         </div>

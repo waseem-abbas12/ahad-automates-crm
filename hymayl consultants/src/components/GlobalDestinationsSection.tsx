@@ -14,7 +14,7 @@ import {
 import { GLOBAL_DESTINATIONS, ITALY_MBBS_2027, type GlobalDestination } from '../data/destinations';
 import { buildWhatsAppHref } from '../config/contact';
 import { Link, useRouter } from '../context/RouterContext';
-import { Reveal } from './MotionPrimitives';
+import { Reveal, SpotlightCard } from './MotionPrimitives';
 
 type FilterTag = 'ALL' | 'NO_IELTS' | 'FUNDED' | 'FASTEST' | 'WORK_PR' | 'NIGERIA_FRIENDLY';
 
@@ -173,7 +173,7 @@ export const GlobalDestinationsSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedId(dest.id)}
-                  className={`w-full h-full text-left p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between group glass-panel-hover ${
+                  className={`w-full h-full text-left p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between group spotlight-card ${
                     isSelected
                       ? `bg-[#111622] ${style.ring} shadow-2xl ring-1 ring-white/15`
                       : 'bg-[#0B0F17] border-white/10 hover:bg-[#111622]'
@@ -250,7 +250,10 @@ export const GlobalDestinationsSection: React.FC = () => {
 
         {/* Active Selected Country Deep Spotlight */}
         <Reveal direction="scale">
-          <div className={`p-6 sm:p-8 rounded-3xl bg-[#0B0F17] border ${activeStyle.ring} shadow-2xl transition-all duration-500`}>
+          <SpotlightCard
+            spotlightColor={activeCountry.accentColor === 'emerald' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(220, 38, 38, 0.14)'}
+            className={`p-6 sm:p-8 rounded-3xl bg-[#0B0F17] border ${activeStyle.ring} shadow-2xl transition-all duration-500`}
+          >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-white/[0.08]">
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap mb-2">
@@ -387,7 +390,7 @@ export const GlobalDestinationsSection: React.FC = () => {
                 )}
               </div>
             </div>
-          </div>
+          </SpotlightCard>
         </Reveal>
       </div>
     </section>

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { type CountryId, Link, useRouter } from '../context/RouterContext';
 import { COUNTRIES, getPathwaysByCountry, type PathwayDetail } from '../data/pathways';
+import { Reveal } from './MotionPrimitives';
 
 const getPathwayIcon = (slug: string) => {
   switch (slug) {
@@ -64,7 +65,8 @@ export const DestinationHub: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/50 border border-red-500/30 text-red-300 text-[11px] sm:text-xs font-bold mb-3 shadow-ruby-subtle">
             <Sparkles className="w-3.5 h-3.5 text-red-400" />
             <span>2027 International Admissions & Consultancy</span>
@@ -76,6 +78,7 @@ export const DestinationHub: React.FC = () => {
             Click <strong className="text-white">China</strong> or <strong className="text-white">Italy</strong> below to view dedicated 2027 programs, scholarship targets, and full degree details.
           </p>
         </div>
+        </Reveal>
 
         {/* Country Selector Toggle Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto mb-10">
@@ -165,6 +168,7 @@ export const DestinationHub: React.FC = () => {
         </div>
 
         {/* Active Country Panel */}
+        <Reveal direction="scale">
         <div className="rounded-3xl bg-[#0B0F17]/90 border border-white/10 p-5 sm:p-8 shadow-2xl">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-white/[0.08]">
             <div>
@@ -230,7 +234,7 @@ export const DestinationHub: React.FC = () => {
                   key={`${item.country}-${item.slug}`}
                   type="button"
                   onClick={() => navigate(`/${item.country}/${item.slug}`)}
-                  className={`text-left p-5 sm:p-6 rounded-2xl bg-[#111622]/90 border border-white/10 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl ${
+                  className={`text-left p-5 sm:p-6 rounded-2xl bg-[#111622]/90 border border-white/10 transition-all duration-300 flex flex-col justify-between group hover:shadow-2xl spotlight-card ${
                     isItaly
                       ? 'hover:border-emerald-500/50 hover:shadow-emerald-950/30'
                       : 'hover:border-red-500/50 hover:shadow-red-950/30'
@@ -297,6 +301,7 @@ export const DestinationHub: React.FC = () => {
             })}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );
